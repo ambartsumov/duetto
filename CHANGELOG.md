@@ -1,0 +1,184 @@
+# Changelog
+
+## 0.8.0 (2026-12-23)
+
+- `team agents` shows who is on the team; `team agents add codex tester` adds an agent, `role` gives another role in your
+  own words or a ready-made one, `remove` takes it off. It works while the team is running, also from the panel with
+  `/add`, `/role` and `/remove`. An agent that leaves passes its tasks and reviews on.
+- OpenCode can join with the models you set up in it, not only with a local model.
+- Agents stand side by side when each has at least 60 columns.
+- An agent you had closed yourself could start again on Ubuntu 24.04 (tmux 3.4). It stays closed now.
+- Duetto is closed source from this version on and free to use. The programs are compiled; the license changed from MIT, which
+  stays in force for versions up to 0.7.1.
+
+## 0.7.1 (2026-12-22)
+
+- One command installs everything on macOS and Linux: tmux, git, Claude Code, Codex and Duetto, then signs you in to
+  both agents and checks the result. See the README.
+- Ready-made builds for macOS (Apple silicon, Intel) and Linux (x86-64, ARM): the new screen no longer needs Rust, and
+  updates take these builds too.
+
+## 0.7.0 (2026-12-22)
+
+- A new screen, written in Rust: the agents side by side at full height. A click picks an agent, the wheel scrolls
+  its history, a drag copies its text only. Alt+1, Alt+2, Alt+3 switch, Alt+0 shows one agent on the full width.
+- Agents are woken again: on the shared screen of 0.6.1 and 0.6.2 the daemon always took the user for typing.
+- A second terminal in the same folder starts an independent team. `team --team N ...` works with a certain one.
+- `team fix` gets a stuck team going, `team fix codex` or Alt+R twice restarts one agent in its conversation.
+- `team --update` installs the newest version now. `team --resume` lists the chats of all teams of the folder.
+- An idle agent with an unfinished task goes on with it. Tasks handed over while an agent was away come back.
+- The project memory keeps the result of every finished task and the reasons of rejections by itself.
+- Fewer requests and shorter conversations: messages come with any tool answer, `claim` returns the whole task, and
+  Claude compacts a conversation above 120,000 tokens between two tasks (`compact_at`, 0 turns it off).
+
+## 0.6.2 (2026-12-17)
+
+- The agents now stand one above the other, full width, over the panel, so the terminal selects text by
+  itself and a selection takes no line of another agent. Alt+Up and Alt+Down move between them.
+- Local agent: a file an earlier run of the quality gates made (such as `.coverage`) no longer stops the
+  next review.
+
+## 0.6.1 (2026-12-17)
+
+- One screen again: `team` shows Claude and Codex above the panel, which keeps the board and the chat for
+  goals in the lower 30%. `team claude` and `team codex` still open an agent alone in a terminal of its own.
+- macOS: process checks for experiments and GPU reservations work without `/proc`.
+
+## 0.6.0 (2026-12-17)
+
+- The panel opens tasks, agents, messages, resources, experiments, changes, memory and history beside the
+  conversation: `F2` to `F10`, or `/` for every command. The layout is remembered.
+- Messages survive a crash: what an agent took but did not confirm comes again after its restart.
+- Tasks have subtasks, enforced dependencies, acceptance points and evidence. Three rejections block a task.
+- Crashed agents and teamd start again by themselves. A turn cut off by an error goes on.
+- Shared project memory, experiment records and GPU reservations: `team memory`, `team exp`, `team resources`.
+- `team diag` finds what is wrong, `team restore` puts back a backup of the board.
+- `team telegram` keeps the bot's token in the system's secret store.
+- A `.team/config.toml` that came with a repository can no longer name programs to run.
+- Your board is upgraded on first start, after a backup in `.team/backups`.
+
+## 0.5.5 (2026-12-17)
+
+- Local agent: a quality gate that rewrites the files it checks sends the task back instead of letting
+  unchecked code through; new files a gate makes, such as `.coverage`, are left out.
+- Approval also notices a changed executable bit or symlink target.
+- The diff check works before the first commit, and a git error now stops the review instead of passing
+  as an empty diff.
+- With `--worktrees`, the gates and the checks run in the local agent's own worktree.
+
+## 0.5.4 (2026-12-17)
+
+- A long multi-line text pasted into the panel is kept whole: it shows as `[pasted text #1, N lines]`
+  and goes to the team in full. Before, only its first line was kept.
+
+## 0.5.3 (2026-12-17)
+
+- Local agent: approval also notices a file first created or changed after the quality gates passed.
+
+## 0.5.2 (2026-12-17)
+
+- Local agent: approval also notices later edits in a leased folder, in files with spaces or non-Latin
+  names, and in files the agent changed through the shell without a lease.
+
+## 0.5.1 (2026-12-17)
+
+- Local agent: a task escalated to a cloud agent is reviewed by the other cloud agent, not by the local
+  one, and waits in review while that agent is limited.
+- Tasks are no longer given to a local agent that is still waiting for its model server or is down; a
+  todo task it already has moves to a cloud agent after two minutes.
+- A local agent's task reaches review only through `request_review`, and its approval holds only while
+  the files are as they were when the quality gates passed.
+- The diff check now sees new files, so a `noqa` or skipped test in a new file is flagged too.
+
+## 0.5.0 (2026-12-17)
+
+- Each agent has a terminal of its own: `team` opens the panel, `team claude` and `team codex` open
+  the agents. They work like plain terminals: drag to select, double- and triple-click, scroll back
+  with the wheel, `Ctrl+Shift+C`. Claude and Codex run inline and no longer capture the mouse.
+- Duetto runs its own tmux server, so your other tmux sessions keep their settings. A team started
+  with an older version keeps its old layout until `team stop`.
+- Gone with the shared screen: `Ctrl+F`, `Alt+1`/`Alt+2` and `/zoom`.
+
+## 0.4.3 (2026-12-17)
+
+- Selecting text no longer stops after a few characters or jumps around. Every redraw of the panel
+  made tmux reset the mouse mode, and VS Code's terminal clears its selection each time.
+
+## 0.4.2 (2026-12-17)
+
+- Back to the usual mouse: a drag goes to Claude and Codex again. To select text the terminal's way,
+  hold `Shift` while dragging (`Option` on macOS); add `Alt` to stay within one pane. F1 lists this.
+
+## 0.4.1 (2026-12-17)
+
+- Text in the Claude and Codex panes can be selected with the mouse: drag, or double-click a word,
+  triple-click a line. It is copied when you let go. Scrolling and clicks work as before.
+
+## 0.4.0 (2026-12-17)
+
+- After an update `team` describes every version you skipped, not only the last one.
+- A running team's panel says when a new version is out.
+- `TEAM_CHANNEL=beta` gets pre-releases too.
+- Installs from PyPI (`uv tool install duetto`) update themselves as well.
+
+Panel
+
+- Text typed while a goal is running goes to the whole team instead of queueing as a new goal;
+  `/goal text` queues one. Telegram works the same way.
+- Russian typed with the English layout on (`ghjljk;fq`) is read as Russian (`продолжай`).
+- `@claude @codex text` messages several agents; a bare `@claude` says what is missing.
+- A question from an agent is marked "claude is waiting for your answer" until you reply.
+- A limited agent shows when its limit ends: "codex limited until 5:31 PM".
+- A message to several agents takes one line in the feed.
+- Feed text can be selected with the mouse and is copied when you let go.
+  tmux now passes copies made in the agents' panes on to your terminal's clipboard.
+
+Fixes
+
+- A task handed to its reviewer gets the previous owner as reviewer, so nobody reviews their own work.
+- The panel no longer crashes when its timer fires while it closes.
+
+## 0.3.0 (2026-12-16)
+
+- `team` updates itself when a new release is out and says what changed, in your language.
+  Set `TEAM_NO_UPDATE=1` to turn this off.
+
+## 0.2.0 (2026-12-16)
+
+Panel
+
+- New layout: each agent's state and current task on the top line; the goal with its phase
+  (plan › build › ship › done), elapsed time and a progress bar; tasks ordered by what needs
+  attention, with status marks and owner → reviewer.
+- Feed with times and a colour per agent; the daemon's routine nudges take one grey line.
+- `F1` or `/help` lists every key and command; `/pause`, `/approve`, `/cancel`, `/zoom`; `↑`/`↓`
+  bring back earlier inputs. The panel is two lines taller.
+
+Command line
+
+- `team status --json` for scripts; `team log [-f]` follows the team's messages and events.
+- `team doctor` marks each check ✓ or ✗ and says how to fix a failure.
+
+Fixes
+
+- Cancelling a goal frees its file leases.
+- A task with a reviewer cannot be marked done by its owner, and nobody approves their own task.
+- `finish_goal` refuses while tasks are still open.
+- A limited agent's tasks move once a teammate is back, instead of never.
+- Messages to `all` reach only the agents in the current config.
+
+## 0.1.0 (2026-12-16)
+
+First release.
+
+- `team` starts Claude Code and Codex side by side in tmux with a control panel underneath.
+- Shared SQLite board with goals, plan proposals, tasks, reviews, messages and file leases, exposed to
+  the agents as MCP tools.
+- `teamd` wakes idle agents when something is waiting for them, hands off work when an agent hits its
+  usage limit or exits, and lets a teammate stand in as lead.
+- Ship protocol: full tests, one commit, push, `gh run watch`, fix loop, report in `.team/reports/`.
+- `team --resume`, `team --worktrees`, `team say/status/report/stop/doctor`.
+- Optional Telegram bot and notification command.
+- Generic third agent (any terminal CLI, such as a local model).
+- Usage limits shown only on screen (Codex) are detected and trigger the same handoff.
+- Interface in English and Russian (`lang`, `TEAM_LANG` or the system locale).
