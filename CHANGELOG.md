@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.4 (2026-12-24)
+
+- `sudo` and dangerous commands confirmed on the phone no longer fall back to the password when a notification to a browser gets
+  through before your answer. To get the fix into the system copy, run `team phone approve` once after the update.
+- With `plan_approval = "user"` the agents really wait for your yes: before, they could take their tasks at once. The lead tells
+  you the plan, and nobody starts a task until `Ctrl+A` or `/approve`.
+
 ## 0.8.3 (2026-12-24)
 
 - Duetto on the computer is updated from the phone: More, "Duetto update". Everything is downloaded while the teams work, then

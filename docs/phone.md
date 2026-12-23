@@ -111,6 +111,8 @@ change (`/etc/duetto`), so another program on the computer cannot say yes for yo
 This stops mistakes. It does not stop a program that hides a dangerous command on purpose: the kinds are recognised by the
 text of the command.
 
+After an update of Duetto, `team phone approve` without a code brings the system copy to the new version. The phones stay.
+
 `team phone approve off` removes all of this from the system.
 
 ## When something does not work
