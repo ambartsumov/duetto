@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.8.1 (2026-12-23)
+
+- Agents no longer run every command without a check. The first start asks once: ordinary work by itself and risky commands
+  checked (recommended), commands wait for you, or everything at once as before. **If you update from 0.8.0 and want the old
+  way, choose 3 or run `team settings access full`.** OpenCode and other agents follow their own settings.
+- Your teams on the phone, from anywhere: `team phone` shows a code, the phone's camera opens the app. Chats with every agent,
+  goals and commands, a terminal in any folder of the computer (passwords, Ctrl+C and the rest of the keys), files both ways,
+  several computers, notifications when an agent asks or a goal is done. iPhone and Android, no app store, no server to rent. See the README.
+- Goals on a schedule: the computer gives a team its goal every day or on some days, also when the team is closed.
+- What has changed in a project is on the phone, file by file. Answers can be read aloud.
+- `sudo` and dangerous commands of agents can wait for your finger or face on the phone (Linux). You choose which ones.
+- One Telegram bot for all teams, connected in the app: goals, answers to agents, their choices as buttons, photos and files.
+- An agent stopped with Esc is free at once. With a status line that shows the time it stayed "busy" and was never woken.
+- The installer tries again when the connection breaks off while it fetches Claude Code or Codex.
+- `team tokens` shows where the usage limit of Claude Code goes and at what length compacting a conversation pays off,
+  calculated from your own sessions. `team tokens set` turns that on for all of Claude Code, `team tokens undo` takes it back.
+- An agent whose conversation has become long no longer compacts it between two tasks. It writes a note with your rules, its
+  decisions and what comes next, and goes on in a new conversation with it. This works for Codex too. Inside a task Claude
+  compacts only at 250,000 tokens.
+- Settings and mods: `team settings` changes how all teams or one of them work, `team mods` adds your own buttons, rules and
+  commands that run on an event. Both are on the phone too.
+- Updates are signed: `team` installs only what carries the signature of the release. When a new version does not start, the
+  previous one comes back by itself. `team --update 0.8.1` installs that version and stays on it, `team settings updates`
+  is `auto`, `beta` or `off`.
+- An agent whose teammates are all closed can finish its task with evidence; the task then says that nobody reviewed it.
+- Messages an agent did not read before it was removed go to the lead instead of getting lost.
+- [PRIVACY.md](PRIVACY.md) lists every connection Duetto makes. It sends no telemetry.
+
 ## 0.8.0 (2026-12-23)
 
 - `team agents` shows who is on the team; `team agents add codex tester` adds an agent, `role` gives another role in your

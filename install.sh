@@ -17,8 +17,11 @@ tty_ok() { ( : </dev/tty ) 2>/dev/null; }
 run_script() { # url shell
   script=$(mktemp)
   curl -fsSL --retry 3 "$1" -o "$script" || die "could not download $1" "не удалось скачать $1"
-  if tty_ok; then "$2" "$script" </dev/tty; else "$2" "$script" </dev/null; fi || die "$1 failed" "сбой в $1"
-  rm -f "$script"
+  for try in 1 2 3; do  # these installers give up when the connection drops once
+    if tty_ok; then "$2" "$script" </dev/tty; else "$2" "$script" </dev/null; fi && { rm -f "$script"; return; }
+    [ "$try" = 3 ] || sleep 3
+  done
+  die "$1 failed" "сбой в $1"
 }
 
 as_root() {
@@ -110,7 +113,16 @@ main() {
     latest=$(curl -fsSLI --retry 3 -o /dev/null -w '%{url_effective}' "$REPO/releases/latest") ||
       die "GitHub does not answer" "GitHub не отвечает"
     latest=${latest##*/}
-    wheel="$REPO/releases/download/$latest/duetto-${latest#v}-py3-none-$tag.whl"
+    base="$REPO/releases/download/$latest" name="duetto-${latest#v}-py3-none-$tag.whl"
+    folder="${XDG_DATA_HOME:-$HOME/.local/share}/duetto/releases"  # the self-update keeps its wheels here too
+    wheel="$folder/$name"
+    mkdir -p "$folder"
+    sums=$(curl -fsSL --retry 3 "$base/SHA256SUMS") && curl -fsSL --retry 3 "$base/$name" -o "$wheel.part" ||
+      die "could not download $name" "не удалось скачать $name"
+    if has sha256sum; then sum=$(sha256sum "$wheel.part"); else sum=$(shasum -a 256 "$wheel.part"); fi
+    printf '%s\n' "$sums" | grep -qxF "${sum%% *}  $name" ||
+      die "$name is damaged, run the installer again" "файл $name повреждён, запустите установку ещё раз"
+    mv "$wheel.part" "$wheel"
   fi
   uv tool install --quiet --force --python 3.13 "$wheel" || die "could not install $wheel" "не удалось установить $wheel"
   uv tool update-shell --quiet || true

@@ -1,0 +1,38 @@
+# Privacy
+
+[Русский](PRIVACY.ru.md)
+
+Duetto has no server and no accounts, and it sends no telemetry. The author receives none of your data: no code, no
+conversations, no statistics about you.
+
+## What stays on your computer
+
+- The board, tasks, memory and messages of a team: the `.team` folder of the project.
+- Settings, and the keys and list of connected phones: `~/.config/team`.
+- The conversations of Claude Code and Codex: where these programs keep them themselves.
+
+## What goes out
+
+| When | Where to | What it sees |
+| --- | --- | --- |
+| Always | The makers of the agents you use (Anthropic, OpenAI and others) | What the agents read and write for you, under your account and their terms. Duetto sends them nothing beside that. |
+| Installation and updates | GitHub, PyPI, Astral | Your network address and what is downloaded. Checking for updates is turned off with `team settings updates off`. |
+| You opened the phone app | GitHub Pages, where the app is kept | The network address of the phone. |
+| You connected a phone | Public iroh relays (`*.relay.n0.iroh.link`), address servers of Google and Cloudflare | Network addresses, the time and amount of traffic. The content is encrypted between the phone and the computer. |
+| You turned on notifications in the browser | The push service of your browser (Google, Apple or Mozilla) | That a notification came, and when. The text is encrypted. |
+| You connected a Telegram bot | Telegram | The messages, files and voice that go through the bot. They are not encrypted end to end. |
+| You opened a local site from the computer on the phone | Hugging Face, where an empty page for it is kept | The network address of the phone. The site itself goes through the encrypted connection. |
+| You dictate | The speech recognition of your phone or browser | What you say while the microphone is on, under the terms of its maker. |
+
+## The Android app
+
+It asks for a permission when you use what needs it: the microphone for dictation, notifications, showing a request over other
+apps, installing its own updates. Fingerprints and faces stay in the phone: the app only learns that the check passed.
+
+## Deleting
+
+`team phone off` ends the connection of all phones. On the phone, remove the app or clear its data. On the computer, delete the
+`.team` folder of a project and `~/.config/team`, and remove the program with `uv tool uninstall duetto`. Messages in Telegram
+are deleted in Telegram.
+
+Questions: https://t.me/slavikam

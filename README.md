@@ -37,8 +37,7 @@ cd ~/code/my-project
 team
 ```
 
-The first time in a folder, each agent asks whether you trust it, and Claude Code may ask about its colours and about
-working without permission questions. Click the agent and answer there with the arrow keys and Enter.
+The first time in a folder, each agent asks whether you trust it, and Claude Code may ask about its colours or its permission mode. Click the agent and answer there with the arrow keys and Enter.
 
 | System | Works on |
 |---|---|
@@ -50,7 +49,9 @@ working without permission questions. Click the agent and answer there with the 
 and updates. To sign in again: `claude auth login`, `codex login` (over SSH `codex login --device-auth`).
 
 **Updates** come by themselves when you start `team`, with a note of what changed. `team --update` does it now,
-`TEAM_NO_UPDATE=1` turns it off, `TEAM_CHANNEL=beta` also gets pre-releases.
+`team --update 0.8.1` installs that version and stays on it. `team settings updates off` turns updates off, `beta` also
+gets pre-releases, `auto` is the usual way. Every update is checked against the signature of the release, and when a new
+version does not start, the previous one comes back by itself.
 
 **Remove:** `uv tool uninstall duetto`. Claude Code, Codex and your projects stay.
 
@@ -140,6 +141,7 @@ team diag                             # what is wrong, and the team's metrics
 team memory "csv export"              # search the project memory
 team resources                        # CPU, memory, GPU, disk and reservations
 team exp                              # experiments and their runs
+team phone                            # connect your phone
 team restore                          # list the board's backups, or put one back
 team stop                             # stop the team
 team --resume                         # choose a project chat
@@ -168,6 +170,41 @@ Ready-made roles: `architect`, `builder`, `reviewer`, `tester`, `designer`, `res
 are matched with them, so English fits best. `opencode` uses the models you set up in OpenCode. The list belongs to this
 folder; `--global` changes it for every folder without a list of its own. Every agent spends the limit of its own account.
 
+## On your phone
+
+On the computer:
+
+```sh
+team phone
+```
+
+Point the phone's camera at the code and open the link.
+
+- **iPhone** (iOS 17.5 or newer). In Safari tap **Copy the key**, then Share → **Add to Home Screen**. Open Duetto from the
+  Home Screen and tap **Paste the key**. From then on it opens like any other app.
+- **Android** (11 or newer). Download [duetto.apk](https://ambartsumov.github.io/duetto/duetto.apk), or open
+  the link in Chrome and choose **More** → **The Android app**: it installs the app and connects it. It updates itself.
+  Without the app: Chrome connects at once, and Menu → **Add to Home screen** keeps the page as an app.
+
+The key works once and for ten minutes. After that the computer is in the app whenever it is on, also after a restart.
+Connect more computers the same way and switch between them at the top.
+
+| In the app | Does |
+|---|---|
+| Team | the goal, who worked on what and when, questions to you; the line below gives a new goal, `/` the team's commands |
+| On a schedule | goals the computer gives by itself, every day or on some days, also to a closed team |
+| Changes | what is different in the project, file by file, and the last commits |
+| An agent | the conversation; write, attach photos and files, stop it, `/` its own commands; hold a message to copy it or have it read aloud; swipe to the next agent |
+| Its screen, at the top right | the agent's real terminal, for menus and questions |
+| Terminal | a shell in any folder; it keeps running when you leave. A program that asks for a password gets a hidden field |
+| Files | look at, search, download and send files |
+| More | usage limits, connected phones, notifications when an agent asks or a goal is done, face or fingerprint lock |
+
+There is no server of ours. The phone and the computer find each other through public relays and then talk directly where
+the networks allow it; otherwise the relay carries the data, slower. Everything is encrypted between the two with keys that
+only they have. A connected phone can do everything you can do on the computer, so turn on the face or fingerprint lock in
+the app. `team phone list` shows the phones, `team phone forget NAME` takes one out, `team phone off` switches it all off.
+
 ## How it works
 
 - **Together.** The agents share a task board and message each other. They propose how to split a goal, the lead (Claude
@@ -178,22 +215,32 @@ folder; `--global` changes it for every folder without a list of its own. Every 
   could not be done, such as no remote or no CI, is listed in the report.
 - **Memory.** Results, decisions and failed attempts stay with the project. The agents look there before they settle a
   question again; so can you, with `team memory`.
-- **Your limits.** Long conversations are compacted between two tasks (`compact_at` in the configuration, 0 turns it off).
+- **Your limits.** Long conversations cost most. Between two tasks an agent whose conversation has become long writes down your
+  rules, its decisions and what comes next, and goes on in a new conversation with that note (`compact_at` in the
+  configuration, 0 turns it off). `team tokens` shows where your limit goes.
   When an agent hits its usage limit, its open tasks move to a teammate and come back later.
 - **Crashes.** A crashed agent starts again in the same window and continues its conversation. One you closed yourself
   stays closed until you run `team`.
 
 Everything stays in the `.team` folder of your project; in a git repository it is kept out of commits. Duetto sends no
-telemetry. It uses the network for its updates and, if you connect it, for Telegram.
+telemetry. It uses the network for its updates and, if you connect them, for your phone and Telegram: [Privacy](PRIVACY.md).
 
 What the agents need is passed to them at the start, so `team` never edits your global Claude Code or Codex configuration.
 
 ## Safety
 
-The agents run with permission checks off (`--dangerously-skip-permissions`,
-`--dangerously-bypass-approvals-and-sandbox`) so they can work unattended. Your own hooks, such as
-guards for dangerous commands, still run. Use `team` only in folders you trust, and keep anything
-that matters under version control.
+At the first start Duetto asks what the agents may do. Change it later with `team settings access auto`, `ask` or `full`, or
+on the phone; it applies from the next start of an agent.
+
+| | What happens | Claude Code | Codex |
+|---|---|---|---|
+| `auto` (recommended) | Ordinary work runs by itself. The agent's own program checks a risky command before it runs | `--permission-mode auto` | `--approve-for-me` |
+| `ask` | Files in the project are edited freely. Other commands wait for your answer in the agent's window, the panel says who waits | `--permission-mode acceptEdits` | `-a on-request -s workspace-write` |
+| `full` | Everything runs at once, with your rights and without a check | `--dangerously-skip-permissions` | `--dangerously-bypass-approvals-and-sandbox` |
+
+These checks belong to Claude Code and Codex. They catch a lot, not everything. OpenCode and other agents follow their own
+settings, not this one. Your own hooks, such as guards for dangerous commands, run in every mode. Use `team` only in folders
+you trust, and keep anything that matters under version control.
 
 If your projects folder is synced (Syncthing, Dropbox and similar), exclude `.team/`: syncing a live
 SQLite file between machines corrupts it.
@@ -231,9 +278,11 @@ strengths = "fast implementation, refactoring, tests"
 
 A `generic` agent gets its role as text and is woken the same way, but has no tools for the board.
 
-**Telegram (optional).** Run `team telegram`: it asks for the bot token and your chat id and keeps them in
-the system's secret store. `TEAM_TG_TOKEN` and `TEAM_TG_CHAT` in the environment still work. Any text you send becomes a goal. `/status`, `/pause` and `/go` work, and important
-events come back to you.
+**Telegram (optional).** In the app on your phone: More → Telegram. You make a bot at BotFather, paste its token and tap Start;
+from then on the bot answers only you, for all teams of the computer. Text becomes a goal, a reply to an agent's message goes to
+that agent, choices of an agent come as buttons, photos and files land on the computer. `/teams`, `/status`, `/stop`, `/pause` and
+`/go` work. Commands that wait for your finger are only announced there. Whoever controls your Telegram account can give the agents
+orders, so turn on Telegram's two-step verification. Without the phone app, `team telegram` sets up a bot for one chat.
 
 ## More
 
@@ -248,3 +297,7 @@ Ideas, feedback or collaboration: [t.me/slavikam](https://t.me/slavikam). Bugs g
 
 Free to use, for work too. The source code is closed: see [LICENSE](LICENSE). Versions up to 0.7.1 were published under
 the MIT license. Open-source components are listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+
+Duetto is an independent product. It is not made, endorsed or supported by Anthropic or OpenAI. Claude and Claude Code
+are trademarks of Anthropic, Codex and ChatGPT are trademarks of OpenAI; they are used under their own terms and with your
+own accounts.
