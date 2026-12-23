@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.8.3 (2026-12-24)
+
+- Duetto on the computer is updated from the phone: More, "Duetto update". Everything is downloaded while the teams work, then
+  they stop for about a minute and go on with the same conversations. The computer finishes by itself if the phone goes away.
+- Your computer can recognise your speech: in the app under More, "Speech recognition on the computer". You can mix languages
+  in one sentence, and the sound goes only to your computer. The model is downloaded once.
+- A project's own `.team/config.toml` that names programs to run no longer starts them silently. `team` shows the programs and
+  asks once, and asks again when they change. A file that came with a git repository still cannot name programs at all.
+- A mistake in a settings file is explained in plain words. A team that is running keeps its last good settings, and you can
+  still open it.
+- With confirmation on the phone `sudo` asks every time: it no longer remembers the last answer for some minutes.
+- An agent that asks something while it starts (trust this folder, update, sign in) is shown as "waiting for your answer" on the
+  screen, on the phone, in Telegram and in `team status`. An agent that is still starting is no longer shown as closed, and one
+  that ended while starting is no longer shown as starting.
+- Installs on Macs with an Intel processor again: a library that comes with Duetto no longer has builds for them.
+- A key pressed at the very moment the screen opens is no longer lost.
+- New guides: [the phone](docs/phone.md), [settings, rules and mods](docs/settings.md), [known limits](docs/limits.md).
+
 ## 0.8.1 (2026-12-23)
 
 - Agents no longer run every command without a check. The first start asks once: ordinary work by itself and risky commands

@@ -53,7 +53,10 @@ and updates. To sign in again: `claude auth login`, `codex login` (over SSH `cod
 gets pre-releases, `auto` is the usual way. Every update is checked against the signature of the release, and when a new
 version does not start, the previous one comes back by itself.
 
-**Remove:** `uv tool uninstall duetto`. Claude Code, Codex and your projects stay.
+**Remove:** `uv tool uninstall duetto`. Claude Code, Codex and your projects stay. If you used the phone, switch it off
+first: `team phone off`, and `team phone approve off` if the phone confirms `sudo`. Two folders of Duetto's own stay until
+you delete them: `~/.config/team` (settings, mods, paired phones) and `~/.local/share/duetto` (the speech model, 574 MB, and
+downloaded releases).
 
 The command is `team`; `duetto` is an alias for the same thing. To let the lead watch GitHub CI, also install
 [`gh`](https://cli.github.com) and run `gh auth login`.
@@ -180,8 +183,8 @@ team phone
 
 Point the phone's camera at the code and open the link.
 
-- **iPhone** (iOS 17.5 or newer). In Safari tap **Copy the key**, then Share → **Add to Home Screen**. Open Duetto from the
-  Home Screen and tap **Paste the key**. From then on it opens like any other app.
+- **iPhone** (iOS 17.5 or newer). In Safari tap **Copy the key**, then Share → **Add to Home Screen** (since iOS 26
+  Share is behind the three dots beside the address). Open Duetto from the Home Screen and tap **Paste the key**. From then on it opens like any other app.
 - **Android** (11 or newer). Download [duetto.apk](https://ambartsumov.github.io/duetto/duetto.apk), or open
   the link in Chrome and choose **More** → **The Android app**: it installs the app and connects it. It updates itself.
   Without the app: Chrome connects at once, and Menu → **Add to Home screen** keeps the page as an app.
@@ -194,11 +197,11 @@ Connect more computers the same way and switch between them at the top.
 | Team | the goal, who worked on what and when, questions to you; the line below gives a new goal, `/` the team's commands |
 | On a schedule | goals the computer gives by itself, every day or on some days, also to a closed team |
 | Changes | what is different in the project, file by file, and the last commits |
-| An agent | the conversation; write, attach photos and files, stop it, `/` its own commands; hold a message to copy it or have it read aloud; swipe to the next agent |
+| An agent | the conversation; write, dictate, attach photos and files, stop it, `/` its own commands; hold a message to copy it or have it read aloud; swipe to the next agent |
 | Its screen, at the top right | the agent's real terminal, for menus and questions |
 | Terminal | a shell in any folder; it keeps running when you leave. A program that asks for a password gets a hidden field |
 | Files | look at, search, download and send files |
-| More | usage limits, connected phones, notifications when an agent asks or a goal is done, face or fingerprint lock |
+| More | usage limits, connected phones, notifications when an agent asks or a goal is done, face or fingerprint lock, speech recognition on your own computer: several languages in one sentence |
 
 There is no server of ours. The phone and the computer find each other through public relays and then talk directly where
 the networks allow it; otherwise the relay carries the data, slower. Everything is encrypted between the two with keys that
@@ -247,7 +250,8 @@ SQLite file between machines corrupts it.
 
 ## Configuration
 
-`~/.config/team/config.toml` (global) and `<project>/.team/config.toml` (per project):
+`~/.config/team/config.toml` (global) and `<project>/.team/config.toml` (per project). If a project's file names programs to
+run, `team` shows them and asks once before it starts anything; it asks again when they change.
 
 ```toml
 wake_throttle_s = 20          # minimum seconds between two wakes of one agent
@@ -286,7 +290,8 @@ orders, so turn on Telegram's two-step verification. Without the phone app, `tea
 
 ## More
 
-[Upgrading and recovery](docs/operations.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md)
+[Phone, permissions and confirming commands](docs/phone.md) · [Settings, rules and mods](docs/settings.md) ·
+[Known limits](docs/limits.md) · [Upgrading and recovery](docs/operations.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md)
 
 ## Contact
 

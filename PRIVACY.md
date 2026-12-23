@@ -23,6 +23,7 @@ conversations, no statistics about you.
 | You connected a Telegram bot | Telegram | The messages, files and voice that go through the bot. They are not encrypted end to end. |
 | You opened a local site from the computer on the phone | Hugging Face, where an empty page for it is kept | The network address of the phone. The site itself goes through the encrypted connection. |
 | You dictate | The speech recognition of your phone or browser | What you say while the microphone is on, under the terms of its maker. |
+| You turned on speech recognition on the computer | Hugging Face, once, for the model | The computer's network address. From then on your computer recognises the speech: the sound goes only to it and is not kept. |
 
 ## The Android app
 

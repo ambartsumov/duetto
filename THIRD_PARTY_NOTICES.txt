@@ -11916,6 +11916,45 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
+== Speech recognition (the separate program team-ear) ==
+whisper.cpp v1.9.6 with ggml, unchanged: https://github.com/ggml-org/whisper.cpp
+Copyright (c) 2023-2026 The ggml authors
+Copyright 2024 Mozilla Foundation (llamafile matrix multiplication)
+Copyright (c) 2023 Jeffrey Quesnelle and Bowen Peng (YaRN)
+cpp-httplib: Copyright (c) 2025 Yuji Hirose
+JSON for Modern C++: Copyright (c) 2013-2022 Niels Lohmann; Copyright (c) 2008-2009 Bjoern Hoehrmann;
+  Copyright (c) 2009 Florian Loitsch
+miniaudio (David Reid) and stb_vorbis (Sean Barrett): public domain
+
+The MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+On Linux it is linked statically with the GNU C Library (LGPL-2.1, https://sourceware.org/glibc/) and the GCC runtime
+(GPL-3.0 with the GCC Runtime Library Exception). To build it with another version of the library, take the source of
+whisper.cpp v1.9.6 and run
+  cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF
+  cmake --build build --target whisper-server
+and put build/bin/whisper-server in place of team-ear.
+
+The speech model, downloaded when you turn the recognition on: Whisper by OpenAI (MIT), Copyright (c) 2022 OpenAI
+
 == Compiled with ==
 Cython (Apache-2.0), https://cython.org; the Rust standard library (MIT or Apache-2.0); on Linux musl (MIT), https://musl.libc.org
 
