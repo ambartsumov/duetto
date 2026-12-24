@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.6 (2026-12-24)
+
+- The phone app no longer says "The computer is offline" on every button while the chats still show. The computer filled the relay
+  with old pictures of the teams, and answers waited behind them until the app gave up. Now it sends only the newest one.
+- A tap is answered at once, also while the app is still connecting. With an old Duetto on the computer the app says to update it.
+- Ready-made roles are shown in your language.
+
 ## 0.8.5 (2026-12-24)
 
 - Files from the computer come to the phone much faster when the two connect directly, and the app now keeps trying to connect
