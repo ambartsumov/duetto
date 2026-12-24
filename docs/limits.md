@@ -25,7 +25,10 @@ What Duetto cannot do yet, or does worse than you might expect.
 
 - The computer must be on and awake. Nothing is kept on a server, so a sleeping computer does not answer.
 - The phone and the computer find each other through public servers that nobody guarantees. Where the network does not let them
-  connect directly, everything goes through a relay and is slower. The relay sees only encrypted data.
+  connect directly, everything goes through a relay and is slower: about 50 KB a second, so a video of 50 MB takes some 17 minutes.
+  The relay sees only encrypted data.
+- On an iPhone and in a browser a download stops while the app is closed and goes on when you come back, if the phone has not
+  unloaded the app. The Android app downloads in the background.
 - On an iPhone Duetto is a web page on the Home Screen, not an App Store app. It has not been tested on a real iPhone yet.
   Notifications there work only from the Home Screen.
 - The Android app is installed from a file, not from Google Play, so Android warns about it.

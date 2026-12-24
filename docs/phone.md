@@ -47,7 +47,7 @@ The app from `duetto.apk` asks only when you switch a function on. Without a per
 | Permission | What for |
 |---|---|
 | Internet, network state | the connection to your computer |
-| Notifications | questions of agents, finished goals, commands that wait for you |
+| Notifications | questions of agents, finished goals, commands that wait for you, the progress of a download |
 | Microphone, audio settings | dictation, only while you dictate |
 | Fingerprint or face | signing a confirmation |
 | Over other apps, full screen | the confirmation appears at once, whatever app is open |

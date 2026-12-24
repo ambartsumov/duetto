@@ -18,7 +18,7 @@ conversations, no statistics about you.
 | Always | The makers of the agents you use (Anthropic, OpenAI and others) | What the agents read and write for you, under your account and their terms. Duetto sends them nothing beside that. |
 | Installation and updates | GitHub, PyPI, Astral | Your network address and what is downloaded. Checking for updates is turned off with `team settings updates off`. |
 | You opened the phone app | GitHub Pages, where the app is kept | The network address of the phone. |
-| You connected a phone | Public iroh relays (`*.relay.n0.iroh.link`), address servers of Google and Cloudflare | Network addresses, the time and amount of traffic. The content is encrypted between the phone and the computer. |
+| You connected a phone | Public iroh relays (`*.relay.n0.iroh.link`), address servers of Google, Cloudflare and Nextcloud | Network addresses, the time and amount of traffic. The content is encrypted between the phone and the computer. |
 | You turned on notifications in the browser | The push service of your browser (Google, Apple or Mozilla) | That a notification came, and when. The text is encrypted. |
 | You connected a Telegram bot | Telegram | The messages, files and voice that go through the bot. They are not encrypted end to end. |
 | You opened a local site from the computer on the phone | Hugging Face, where an empty page for it is kept | The network address of the phone. The site itself goes through the encrypted connection. |

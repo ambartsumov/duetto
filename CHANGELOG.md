@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.5 (2026-12-24)
+
+- Files from the computer come to the phone much faster when the two connect directly, and the app now keeps trying to connect
+  directly. Before, one failed attempt left it on the slow relay.
+- A broken connection no longer spoils a download: it goes on from the same place. If the file changed meanwhile, it starts anew.
+- In the Android app downloads go on after you leave it. The notification shows how much is done and has a Stop button.
+- In the app a strip shows what is being downloaded and how long is left, and you can use the rest of the app meanwhile.
+
 ## 0.8.4 (2026-12-24)
 
 - `sudo` and dangerous commands confirmed on the phone no longer fall back to the password when a notification to a browser gets

@@ -7,7 +7,7 @@ and other agents follow their own settings. Run Duetto only in folders you trust
 
 A phone connected with `team phone` can open a terminal on the computer, so it has the same access as you. Traffic is encrypted
 end to end (X25519, a secret shared at pairing, AES-256-GCM); the public relays (`*.relay.n0.iroh.link`) and the address
-servers of Google and Cloudflare see network addresses and the amount of data, never its content. Keys are kept in
+servers of Google, Cloudflare and Nextcloud see network addresses and the amount of data, never its content. Keys are kept in
 `~/.config/team/phone`, readable by you only. `team phone off` closes this way in.
 
 Updates install only what is signed with the release key (Ed25519). The key is kept off GitHub and out of the build servers,
