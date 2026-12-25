@@ -1,4 +1,4 @@
-const NAME = 'duetto-2522825281', FILES = ['./', 'app.css', 'app.js', 'mic.js', 'view.html', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-512.png']
+const NAME = 'duetto-889756007', FILES = ['./', 'app.css', 'app.js', 'mic.js', 'view.html', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-512.png']
 addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => skipWaiting())))
 addEventListener('activate', e => e.waitUntil(caches.keys().then(all => Promise.all(all.filter(n => n !== NAME).map(n => caches.delete(n)))).then(() => clients.claim())))
 addEventListener('push', e => { const m = e.data.json(); e.waitUntil(registration.showNotification(m.title, { body: m.body, icon: 'icon-512.png', ...m.tag && { tag: m.tag, renotify: true, requireInteraction: true } })) })
