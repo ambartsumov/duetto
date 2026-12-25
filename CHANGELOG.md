@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.7 (2026-12-25)
+
+- The phone no longer gets the same request to approve a command again and again. When the connection broke while the answer was
+  on its way, the answer was lost and a request already decided came back.
+- The Android app offers to stay connected in the background, so that a question about a command comes while the app is closed too.
+  The switch used to be off, and nothing said so.
+- One limit of Claude Code or Codex gives one notification, and it says until when to wait.
+- Stopping a team yourself no longer sends a notification about trouble.
+- A connection lost during the update check no longer stops `team`.
+
 ## 0.8.6 (2026-12-24)
 
 - The phone app no longer says "The computer is offline" on every button while the chats still show. The computer filled the relay
