@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Duetto: Claude Code и Codex одной командой</title>
+<meta name="description" content="Напишите цель в терминале. Claude Code и Codex поделят её, будут работать одновременно, проверят друг друга и отправят код. macOS, Linux, Windows через WSL2.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211b18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcf8f3" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="Duetto: Claude Code и Codex одной командой">
+<meta property="og:description" content="Напишите цель в терминале. Claude Code и Codex поделят её, будут работать одновременно, проверят друг друга и отправят код. macOS, Linux, Windows через WSL2.">
+<meta property="og:image" content="https://ambartsumov.github.io/duetto/icon-512.png">
+<link rel="canonical" href="https://ambartsumov.github.io/duetto/start/ru/">
+<link rel="alternate" hreflang="en" href="https://ambartsumov.github.io/duetto/start/">
+<link rel="alternate" hreflang="ru" href="https://ambartsumov.github.io/duetto/start/ru/">
+<link rel="icon" href="../../icon.svg">
+<link rel="stylesheet" href="../site.css">
+<script defer src="../site.js"></script>
+</head>
+<body>
+<header>
+  <a href="./"><img src="../../icon.svg" alt="">Duetto</a>
+  <a href="https://github.com/ambartsumov/duetto">GitHub</a>
+  <a href="../" hreflang="en" lang="en">English</a>
+</header>
+<main>
+<section class="hero">
+  <h1>Claude Code и Codex делают одну задачу вместе</h1>
+  <p>Вы пишете цель в терминале. Duetto делит её между агентами. Они работают одновременно, проверяют код друг друга, запускают тесты и отправляют всё в git.</p>
+  <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Скопировано">Скопировать</button></div>
+  <p class="dim">macOS 11 и новее, Linux, Windows через WSL2. Нужны ваши аккаунты Claude и ChatGPT.</p>
+</section>
+<section>
+  <h2>Как идёт одна цель</h2>
+  <ol class="score">
+    <li class="one" style="--a:1;--b:6"><b>Claude</b>делит цель на задачи</li>
+    <li class="two" style="--a:5;--b:14"><b>Codex</b>пишет экспорт и тесты к нему</li>
+    <li class="one" style="--a:7;--b:14"><b>Claude</b>пишет импорт</li>
+    <li class="one" style="--a:15;--b:19"><b>Claude</b>проверяет экспорт</li>
+    <li class="two" style="--a:15;--b:18"><b>Codex</b>проверяет импорт</li>
+    <li class="two" style="--a:19;--b:22"><b>Codex</b>правит то, что нашёл Claude</li>
+    <li class="one" style="--a:20;--b:25"><b>Claude</b>делает коммит и пуш, ждёт CI</li>
+  </ol>
+</section>
+<section>
+  <h2>У каждого агента свой терминал</h2>
+  <p>Со всеми его инструментами, MCP-серверами, хуками и лимитами. В любой можно писать самому. Duetto добавляет общую доску задач, переписку агентов и панель для ваших целей.</p>
+  <div class="screen" tabindex="0"><img src="../screen.svg" width="1751" height="636" loading="lazy" alt="Claude Code и Codex рядом: Claude принимает задачу, пока Codex пишет документацию"></div>
+</section>
+<section class="phone">
+  <div>
+    <h2>Та же команда в телефоне</h2>
+    <p>Отвечайте агентам, ставьте цели, смотрите терминал и файлы. Отпечатком можно подтверждать sudo и опасные команды.</p>
+    <p>Связь телефона с компьютером зашифрована от конца до конца.</p>
+    <div class="buttons">
+      <a class="button" href="../../duetto.apk" data-got="android">Скачать для Android</a>
+      <a class="button plain" href="../../" data-got="iphone">Открыть на iPhone</a>
+      <a class="button plain try" href="../../?demo" data-got="demo">Попробовать на примере</a>
+    </div>
+    <p class="dim small">На iPhone откройте страницу в Safari, затем «Поделиться» и «На экран „Домой“».</p>
+  </div>
+  <iframe src="../../?demo" loading="lazy" title="Приложение Duetto с примером данных. Его можно нажимать."></iframe>
+</section>
+<section>
+  <h2>Куда уходит ваш код</h2>
+  <p>Создателям агентов, Anthropic и OpenAI, под вашей учётной записью, как и без Duetto. Своего сервера у Duetto нет. <a href="https://github.com/ambartsumov/duetto/blob/main/PRIVACY.ru.md">Всё, что уходит с вашего компьютера</a></p>
+</section>
+<section class="early">
+  <div>
+    <h2>Пока бесплатно</h2>
+    <p>Позже появится подписка. Оставьте почту до этого, и вы получите скидку. Её размер назовём вместе с ценой.</p>
+  </div>
+  <form data-done="Сохранили. Напишем, когда откроется подписка." data-failed="Адрес не отправлен. Проверьте связь или выключите блокировщик рекламы на этой странице и попробуйте ещё раз.">
+    <label for="email">Почта</label>
+    <div class="row"><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"><button class="button">Получить скидку</button></div>
+    <p class="answer" role="status"></p>
+    <p class="dim small">Адрес хранится в PostHog в США и нужен только для письма о скидке. Чтобы его удалить, напишите <a href="https://t.me/slavikam">@slavikam</a> в Telegram.</p>
+  </form>
+</section>
+</main>
+<footer>
+  <nav>
+    <a href="https://github.com/ambartsumov/duetto">GitHub</a>
+    <a href="https://github.com/ambartsumov/duetto/blob/main/README.ru.md">Инструкция</a>
+    <a href="https://github.com/ambartsumov/duetto/blob/main/CHANGELOG.ru.md">Что нового</a>
+    <a href="https://github.com/ambartsumov/duetto/blob/main/PRIVACY.ru.md">Приватность</a>
+    <a href="https://t.me/slavikam">Написать нам</a>
+  </nav>
+  <p class="dim small">Duetto создан независимо: Anthropic и OpenAI его не делают, не одобряют и не поддерживают. Claude и Claude Code принадлежат Anthropic, Codex и ChatGPT принадлежат OpenAI.</p>
+  <p class="dim small">Страница считает посещения: страну, браузер, откуда пришли и какие кнопки нажали. Cookie она не использует и сетевые адреса не хранит.</p>
+</footer>
+</body>
+</html>

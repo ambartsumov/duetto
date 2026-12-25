@@ -1,0 +1,92 @@
+/* The colours are the app's (app/app.css). */
+:root {
+  color-scheme:dark;
+  --bg:#211b18; --paper:#2c2521; --raised:#362e29; --ink:#f6ede5; --dim:#beaea2; --line:#493d36; --code:#181412;
+  --accent:#eda27f; --on:#281a14; --claude:#f5926c; --codex:#79b9ff;
+  --side:clamp(20px,5vw,72px);
+}
+@media (prefers-color-scheme:light) {
+  :root {
+    color-scheme:light;
+    --bg:#fcf8f3; --paper:#f3ede6; --raised:#ece4dc; --ink:#2c211c; --dim:#6e5c50; --line:#ded3c9; --code:#f1ebe4;
+    --accent:#984624; --on:#fff9f5; --claude:#a84320; --codex:#1f64a8;
+  }
+}
+* {box-sizing:border-box}
+body {margin:0 auto; max-width:1320px; padding-inline:var(--side); color:var(--ink); background:var(--bg); font:17px/1.55 -apple-system,BlinkMacSystemFont,Inter,Roboto,system-ui,sans-serif; -webkit-font-smoothing:antialiased}
+h1,h2,p,ol {margin:0; padding:0}
+h1 {font-size:clamp(2.4rem,5.4vw,4.6rem); line-height:1.05; letter-spacing:-.03em; font-weight:700; text-wrap:balance; max-width:20ch}
+h2 {font-size:clamp(1.7rem,3.4vw,2.7rem); line-height:1.12; letter-spacing:-.022em; font-weight:650; text-wrap:balance}
+p {max-width:62ch; text-wrap:pretty}
+a {color:inherit; text-underline-offset:3px; text-decoration-color:var(--dim)}
+a:hover {text-decoration-color:currentColor}
+button,input {font:inherit; color:inherit}
+:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+.dim {color:var(--dim)}
+.small {font-size:15px}
+section {margin-top:clamp(88px,13vw,168px)}
+
+header {display:flex; align-items:center; gap:24px; padding-block:20px}
+header a {min-height:44px; display:inline-flex; align-items:center; gap:12px; text-decoration:none}
+header a:first-child {margin-right:auto; font-weight:650; font-size:20px}
+header img {width:32px; height:32px}
+
+.hero {margin-top:clamp(36px,5vw,64px)}
+.hero + section {margin-top:clamp(64px,7vw,88px)}
+.hero p {margin-top:24px; font-size:clamp(1.06rem,1.5vw,1.3rem)}
+.command {display:flex; margin-top:36px; max-width:max-content; border-radius:14px; background:var(--code); border:1px solid var(--line); overflow:hidden}
+.command code {flex:1; min-width:0; padding:18px 20px; overflow-x:auto; white-space:nowrap; font:15px/1.5 ui-monospace,'SFMono-Regular','JetBrains Mono',Consolas,monospace; scrollbar-width:none}
+.button {display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border:0; border-radius:12px; background:var(--accent); color:var(--on); font-weight:600; text-decoration:none; cursor:pointer; transition:filter .15s ease-out}
+.button:hover {filter:brightness(1.08)}
+.button:active {filter:brightness(.92)}
+.button.plain {background:var(--raised); color:var(--ink)}
+.command .button {border-radius:0; min-width:148px}
+.hero .command + p {margin-top:16px; font-size:15px}
+
+/* Two parts on one clock. --a and --b are the start and the end of a task, in 24ths of the goal. */
+.score {list-style:none; display:grid; grid-template-columns:repeat(24,1fr); row-gap:44px; margin-top:44px; position:relative}
+.score li {grid-column:var(--a)/var(--b); grid-row:var(--row); padding:22px 12px 0 0; position:relative; font-size:15px; line-height:1.35}
+.score li::before {content:''; position:absolute; inset:0 6px auto 0; height:9px; border-radius:5px; background:var(--tone)}
+.score b {display:block; color:var(--tone); font-weight:600}
+.one {--row:1; --tone:var(--claude)}
+.two {--row:2; --tone:var(--codex)}
+@media (prefers-reduced-motion:no-preference) {
+  .score li::before {animation:play .9s cubic-bezier(.16,1,.3,1) backwards; animation-delay:calc(var(--a)*55ms); transform-origin:left}
+  @keyframes play {from {transform:scaleX(0)}}
+}
+
+.screen {margin-top:40px; overflow-x:auto; border-radius:14px; background:#292929}
+.screen img {display:block; width:100%; min-width:860px; height:auto}
+.screen + p,h2 + p {margin-top:18px}
+
+.phone {display:grid; grid-template-columns:minmax(0,1fr) 392px; gap:clamp(32px,7vw,112px); align-items:center}
+.phone iframe {width:392px; height:800px; border:9px solid var(--code); outline:1px solid var(--line); border-radius:48px; background:var(--bg)}
+.phone p + p {margin-top:14px}
+.buttons {display:flex; flex-wrap:wrap; gap:12px; margin-block:32px 14px}
+.try {display:none}
+
+.early {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,7vw,112px)}
+form {display:grid; gap:10px; align-content:start}
+label {font-weight:600}
+.row {display:flex; gap:10px}
+input {flex:1; min-width:0; min-height:48px; padding:0 16px; border-radius:12px; border:1px solid var(--dim); background:var(--paper)}
+.answer:not(:empty) {color:var(--ink); font-weight:600}
+
+footer {margin-top:clamp(88px,13vw,168px); padding-block:32px 56px; border-top:1px solid var(--line); display:grid; gap:18px}
+footer nav {display:flex; flex-wrap:wrap; gap:4px 28px}
+footer nav a {min-height:44px; display:inline-flex; align-items:center}
+
+@media (max-width:900px) {
+  .phone,.early {grid-template-columns:minmax(0,1fr)}
+  .phone iframe {display:none}
+  .try {display:inline-flex}
+}
+@media (max-width:700px) {
+  .command {flex-direction:column}
+  .score {grid-template-columns:1fr 1fr; grid-template-rows:repeat(24,minmax(17px,auto)); gap:0 18px}
+  .score li {grid-row:var(--a)/var(--b); grid-column:var(--row); padding:0 0 10px 22px}
+  .score li::before {inset:0 auto 6px 0; width:9px; height:auto; transform-origin:top}
+  @keyframes play {from {transform:scaleY(0)}}
+  .row {flex-direction:column}
+  .row > * {flex:none}
+}

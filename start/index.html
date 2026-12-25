@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.posthog.com; connect-src 'self' https://*.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Duetto: Claude Code and Codex as one team</title>
+<meta name="description" content="Give one goal in your terminal. Claude Code and Codex split it, work at the same time, review each other and push the code. macOS, Linux, Windows through WSL2.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211b18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcf8f3" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="Duetto: Claude Code and Codex as one team">
+<meta property="og:description" content="Give one goal in your terminal. Claude Code and Codex split it, work at the same time, review each other and push the code. macOS, Linux, Windows through WSL2.">
+<meta property="og:image" content="https://ambartsumov.github.io/duetto/icon-512.png">
+<link rel="canonical" href="https://ambartsumov.github.io/duetto/start/">
+<link rel="alternate" hreflang="en" href="https://ambartsumov.github.io/duetto/start/">
+<link rel="alternate" hreflang="ru" href="https://ambartsumov.github.io/duetto/start/ru/">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header>
+  <a href="./"><img src="../icon.svg" alt="">Duetto</a>
+  <a href="https://github.com/ambartsumov/duetto">GitHub</a>
+  <a href="ru/" hreflang="ru" lang="ru">Русский</a>
+</header>
+<main>
+<section class="hero">
+  <h1>Claude Code and Codex, working on one goal together</h1>
+  <p>You write the goal in your terminal. Duetto splits it between the agents. They work at the same time, review each other's code, run the tests and push to git.</p>
+  <div class="command"><code tabindex="0">curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh</code><button class="button" type="button" data-got="command" data-done="Copied">Copy</button></div>
+  <p class="dim">macOS 11 or newer, Linux, Windows through WSL2. You need your own Claude and ChatGPT accounts.</p>
+</section>
+<section>
+  <h2>How one goal goes</h2>
+  <ol class="score">
+    <li class="one" style="--a:1;--b:6"><b>Claude</b>splits the goal into tasks</li>
+    <li class="two" style="--a:5;--b:14"><b>Codex</b>writes the export and its tests</li>
+    <li class="one" style="--a:7;--b:14"><b>Claude</b>writes the import</li>
+    <li class="one" style="--a:15;--b:19"><b>Claude</b>reviews the export</li>
+    <li class="two" style="--a:15;--b:18"><b>Codex</b>reviews the import</li>
+    <li class="two" style="--a:19;--b:22"><b>Codex</b>fixes what Claude found</li>
+    <li class="one" style="--a:20;--b:25"><b>Claude</b>commits, pushes, waits for CI</li>
+  </ol>
+</section>
+<section>
+  <h2>Each agent keeps its own terminal</h2>
+  <p>With all of its tools, MCP servers, hooks and limits. You can type into any of them. Duetto adds a shared task board, messages between the agents and a panel for your goals.</p>
+  <div class="screen" tabindex="0"><img src="screen.svg" width="1751" height="636" loading="lazy" alt="Claude Code and Codex side by side: Claude approves a task while Codex writes the documentation"></div>
+</section>
+<section class="phone">
+  <div>
+    <h2>The same team on your phone</h2>
+    <p>Answer the agents, set goals, read the terminal and the files. You can also approve sudo and dangerous commands with your fingerprint.</p>
+    <p>The connection between the phone and your computer is encrypted end to end.</p>
+    <div class="buttons">
+      <a class="button" href="../duetto.apk" data-got="android">Download for Android</a>
+      <a class="button plain" href="../" data-got="iphone">Open on iPhone</a>
+      <a class="button plain try" href="../?demo" data-got="demo">Try the app with sample data</a>
+    </div>
+    <p class="dim small">On an iPhone, open the page in Safari, then Share and Add to Home Screen.</p>
+  </div>
+  <iframe src="../?demo" loading="lazy" title="The Duetto app with sample data. You can tap it."></iframe>
+</section>
+<section>
+  <h2>Where your code goes</h2>
+  <p>To the makers of the agents, Anthropic and OpenAI, under your own account, the same as without Duetto. Duetto has no server of its own. <a href="https://github.com/ambartsumov/duetto/blob/main/PRIVACY.md">Everything that leaves your computer</a></p>
+</section>
+<section class="early">
+  <div>
+    <h2>Free for now</h2>
+    <p>A subscription comes later. Leave your email before that and you get a discount. We will name its size together with the price.</p>
+  </div>
+  <form data-done="Saved. We will write when the subscription opens." data-failed="The address was not sent. Check the connection or turn off the ad blocker for this page, then try again.">
+    <label for="email">Email</label>
+    <div class="row"><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"><button class="button">Get the discount</button></div>
+    <p class="answer" role="status"></p>
+    <p class="dim small">The address is stored with PostHog in the USA and used only for the message about the discount. To have it deleted, write to <a href="https://t.me/slavikam">@slavikam</a> on Telegram.</p>
+  </form>
+</section>
+</main>
+<footer>
+  <nav>
+    <a href="https://github.com/ambartsumov/duetto">GitHub</a>
+    <a href="https://github.com/ambartsumov/duetto#readme">Instructions</a>
+    <a href="https://github.com/ambartsumov/duetto/blob/main/CHANGELOG.md">What's new</a>
+    <a href="https://github.com/ambartsumov/duetto/blob/main/PRIVACY.md">Privacy</a>
+    <a href="https://t.me/slavikam">Write to us</a>
+  </nav>
+  <p class="dim small">Duetto is an independent product. Anthropic and OpenAI do not make, endorse or support it. Claude and Claude Code are trademarks of Anthropic, Codex and ChatGPT are trademarks of OpenAI.</p>
+  <p class="dim small">This page counts visits: the country, the browser, where they came from and which buttons are pressed. It uses no cookies and does not store network addresses.</p>
+</footer>
+</body>
+</html>
