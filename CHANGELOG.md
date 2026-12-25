@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.9 (2026-12-25)
+
+- Updates and the installer get through a bad network. A download that breaks is taken up again where it stopped; before, one broken
+  connection was enough for "could not download". If an older version keeps saying that, run the installer once more.
+- An agent removed while the team works no longer comes back to the list as "offline".
+
 ## 0.8.8 (2026-12-25)
 
 - The app no longer says that it is connected while its connection is dead. This happened when it went to the background just as
