@@ -13,10 +13,17 @@ die() { say "Error: $1" "Ошибка: $2" >&2; exit 1; }
 has() { command -v "$1" >/dev/null 2>&1; }
 tty_ok() { ( : </dev/tty ) 2>/dev/null; }
 
+# Downloads into a file. A connection that breaks is made again and goes on from there.
+get() { # url file
+  rm -f "$2"
+  for try in 1 2 3 4 5 6 7 8; do curl -fsSL -C - "$1" -o "$2" && return; sleep 2; done
+  return 1
+}
+
 # Runs a downloaded installer; a broken download is never run.
 run_script() { # url shell
   script=$(mktemp)
-  curl -fsSL --retry 3 "$1" -o "$script" || die "could not download $1" "не удалось скачать $1"
+  get "$1" "$script" || die "could not download $1" "не удалось скачать $1"
   for try in 1 2 3; do  # these installers give up when the connection drops once
     if tty_ok; then "$2" "$script" </dev/tty; else "$2" "$script" </dev/null; fi && { rm -f "$script"; return; }
     [ "$try" = 3 ] || sleep 3
@@ -110,19 +117,22 @@ main() {
   has uv || run_script https://astral.sh/uv/install.sh sh
   wheel=${DUETTO_WHEEL:-}
   if [ -z "$wheel" ]; then
-    latest=$(curl -fsSLI --retry 3 -o /dev/null -w '%{url_effective}' "$REPO/releases/latest") ||
-      die "GitHub does not answer" "GitHub не отвечает"
+    for try in 1 2 3 4 5 6; do
+      latest=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "$REPO/releases/latest") && break
+      latest=; sleep 2
+    done
+    [ -n "$latest" ] || die "GitHub does not answer" "GitHub не отвечает"
     latest=${latest##*/}
     base="$REPO/releases/download/$latest" name="duetto-${latest#v}-py3-none-$tag.whl"
     folder="${XDG_DATA_HOME:-$HOME/.local/share}/duetto/releases"  # the self-update keeps its wheels here too
     wheel="$folder/$name"
     mkdir -p "$folder"
-    sums=$(curl -fsSL --retry 3 "$base/SHA256SUMS") && curl -fsSL --retry 3 "$base/$name" -o "$wheel.part" ||
+    get "$base/SHA256SUMS" "$wheel.sum" && get "$base/$name" "$wheel.part" ||
       die "could not download $name" "не удалось скачать $name"
     if has sha256sum; then sum=$(sha256sum "$wheel.part"); else sum=$(shasum -a 256 "$wheel.part"); fi
-    printf '%s\n' "$sums" | grep -qxF "${sum%% *}  $name" ||
+    grep -qxF "${sum%% *}  $name" "$wheel.sum" ||
       die "$name is damaged, run the installer again" "файл $name повреждён, запустите установку ещё раз"
-    mv "$wheel.part" "$wheel"
+    mv "$wheel.part" "$wheel"; rm -f "$wheel.sum"
   fi
   uv tool install --quiet --force --python 3.13 "$wheel" || die "could not install $wheel" "не удалось установить $wheel"
   uv tool update-shell --quiet || true
