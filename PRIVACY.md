@@ -2,7 +2,7 @@
 
 [Русский](PRIVACY.ru.md)
 
-Duetto has no server and no accounts, and it sends no telemetry. The author receives none of your data: no code, no
+Duetto has no server and no accounts, and neither the program nor the app sends telemetry. The author receives none of your data: no code, no
 conversations, no statistics about you.
 
 ## What stays on your computer
@@ -24,6 +24,13 @@ conversations, no statistics about you.
 | You opened a local site from the computer on the phone | Hugging Face, where an empty page for it is kept | The network address of the phone. The site itself goes through the encrypted connection. |
 | You dictate | The speech recognition of your phone or browser | What you say while the microphone is on, under the terms of its maker. |
 | You turned on speech recognition on the computer | Hugging Face, once, for the model | The computer's network address. From then on your computer recognises the speech: the sound goes only to it and is not kept. |
+
+## The website
+
+The page https://ambartsumov.github.io/duetto/start/ counts visits with PostHog (USA): the country, the browser and system,
+where the visitor came from and which buttons are pressed. It uses no cookies, leaves nothing in the browser, and PostHog
+does not store network addresses. If you leave your email there for the discount, it is kept in PostHog and used only for
+that message. To have it deleted, write to the link below.
 
 ## The Android app
 
