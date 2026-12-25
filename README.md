@@ -2,7 +2,7 @@
 
 # Duetto
 
-English · [Русский](README.ru.md)
+English · [Русский](README.ru.md) · [Website](https://ambartsumov.github.io/duetto/start/)
 
 Claude Code, Codex and more agents work as one engineering team in any folder, with one command: `team`.
 
