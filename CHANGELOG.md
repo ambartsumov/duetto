@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.8.8 (2026-12-25)
+
+- The app no longer says that it is connected while its connection is dead. This happened when it went to the background just as
+  it was connecting: messages, answers and buttons then did nothing until the app was closed.
+- Android: questions and messages come two ways, over the app's own connection in the background and sealed through Google's push
+  service. The second one is there to wake the app after you have swiped it away. "More" shows when it last worked.
+- Android: "More" has "Update the app" when a newer one is out, and says why an update did not work.
+- An answer given over a connection that has just broken is sent again after 3 seconds, not 8.
+- On a phone without Google services Android starts the app again by itself after the phone has stopped it. "Confirming commands" shows when the app was last stopped and why.
+- Much lighter while nothing runs. The helper that every agent keeps takes 23 MB of memory instead of 81 and has no libraries of
+  others. The phone service reads the teams once for all phones and only where something changed, and reads far less from the disk.
+  An idle team writes its sign of life to the disk every 30 seconds instead of every 5.
+- The descriptions of the team's tools are a third shorter: agents spend fewer tokens on them.
+- The log of the phone service says which phone came and went.
+
 ## 0.8.7 (2026-12-25)
 
 - The phone no longer gets the same request to approve a command again and again. When the connection broke while the answer was

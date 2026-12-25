@@ -51,6 +51,7 @@ The app from `duetto.apk` asks only when you switch a function on. Without a per
 | Microphone, audio settings | dictation, only while you dictate |
 | Fingerprint or face | signing a confirmation |
 | Over other apps, full screen | the confirmation appears at once, whatever app is open |
+| Messages from Google's push service | a second way: a question or a message wakes the app when it is closed |
 | Running in the background, start with the phone, no battery limits | **Connection in the background**: questions come at once. It uses more battery |
 | Installing apps | the app updates itself |
 
@@ -121,7 +122,7 @@ After an update of Duetto, `team phone approve` without a code brings the system
 |---|---|
 | The phone does not find the computer | The computer must be on and awake. Run `team phone` there: it starts the connection if it was off |
 | A new phone does not connect | The key may be used or older than ten minutes. Run `team phone` again for a new one |
-| No notifications in the Android app | In **More** switch on **Notifications**, **Connection in the background** and **No battery limits** |
+| No notifications in the Android app | In **More** switch on **Notifications**, then tap **Check notifications**. Also switch on **Connection in the background** and **No battery limits** |
 | No notifications in the browser | In **More** switch on **Notifications**, then tap **Check notifications** |
 | No notifications on an iPhone | They work only when Duetto was opened from the Home Screen, not in a Safari tab |
 | A question about a command does not come | Look in the app itself: an open question is shown there too, even when notifications are off |
