@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.10 (2026-12-26)
+
+- The phone app is quicker where there is no direct connection. The list of teams was sent whole every second; now only what changed
+  is sent. In our test the traffic fell from 44 to 5 KB/s, and a message arrived in about 0.6 seconds instead of 2.
+- Opening the app no longer hangs for 4 seconds when the phone and the computer began on different relays.
+- If no relay answers at once, the app tries again without waiting 12 seconds. A connection that got stuck starts anew when you
+  come back to the app.
+- A message is no longer held up while a team is starting.
+- Errors of the computer are shown in plain words, not as "os error 13".
+- Codex goes back to work when its limit was reset early. Before, the team waited until the old time.
+
 ## 0.8.9 (2026-12-25)
 
 - Updates and the installer get through a bad network. A download that breaks is taken up again where it stopped; before, one broken
