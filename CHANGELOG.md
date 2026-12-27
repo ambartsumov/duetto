@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.12 (2026-12-27)
+
+- Phone app: "Send now" no longer stops the work of Claude. The message is read at once, and a command that was running goes on in the
+  background.
+- Long messages arrive. A long text goes as a .md or .txt file: tap it to read it formatted, or to edit it before you send it.
+- Text in the conversation can be selected right where it is. "Read aloud" and "Quote" are under the three dots.
+
 ## 0.8.11 (2026-12-27)
 
 - Phone app: what you send stands in the conversation at once, like in any chat, and the answer comes under it. The strip with sent

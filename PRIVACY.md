@@ -34,9 +34,8 @@ that message. To have it deleted, write to the link below.
 
 ## Payments
 
-The subscription is not on sale yet. When it opens, Paddle.com will take the payments as the seller. You will give your name, email,
-country and card details to Paddle, under [its own policy](https://www.paddle.com/legal/privacy). We will see your email, country and
-what you bought, not the card number.
+The subscription is not on sale yet. When it opens, a payment company will take the payments, and this page will name it first.
+We will see your email, country and what you bought, not the card number.
 
 ## The Android app
 

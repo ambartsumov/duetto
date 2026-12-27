@@ -10,7 +10,7 @@ asks for each permission, and how to confirm dangerous commands with a finger or
 A phone connected with the key from `team phone` can do everything you can do at the computer: talk to the agents, open a
 terminal, read and send files. Treat the key like a password. It works once and for ten minutes.
 
-To let somebody else in, open **More → Connected phones → Give access** and choose what they may do:
+To let somebody else in, open **More → Connected devices → Add a device** and choose what they may do:
 
 | Access | Allows |
 |---|---|
