@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.11 (2026-12-27)
+
+- Phone app: what you send stands in the conversation at once, like in any chat, and the answer comes under it. The strip with sent
+  messages above the text field is gone.
+- Text of several lines sent to Claude, for example something pasted, was missing from the conversation and stayed below as
+  "Delivered". Now it is in its place, in older conversations too.
+
 ## 0.8.10 (2026-12-26)
 
 - The phone app is quicker where there is no direct connection. The list of teams was sent whole every second; now only what changed
