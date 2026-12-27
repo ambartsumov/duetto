@@ -2,7 +2,7 @@
 
 # Duetto
 
-[English](README.md) · Русский · [Сайт](https://ambartsumov.github.io/duetto/start/ru/)
+[English](README.md) · Русский · [Сайт](https://duettocode.com/ru/)
 
 Claude Code, Codex и другие агенты работают одной командой инженеров в любой папке. Запуск: `team`.
 

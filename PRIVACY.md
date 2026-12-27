@@ -2,8 +2,8 @@
 
 [Русский](PRIVACY.ru.md)
 
-Duetto has no server and no accounts, and neither the program nor the app sends telemetry. The author receives none of your data: no code, no
-conversations, no statistics about you.
+Duetto has no server and no accounts, and neither the program nor the app sends telemetry. The author
+gets nothing from them: no code, no conversations, no statistics about you.
 
 ## What stays on your computer
 
@@ -27,10 +27,16 @@ conversations, no statistics about you.
 
 ## The website
 
-The page https://ambartsumov.github.io/duetto/start/ counts visits with PostHog (USA): the country, the browser and system,
+The page https://duettocode.com/ counts visits with PostHog (USA): the country, the browser and system,
 where the visitor came from and which buttons are pressed. It uses no cookies, leaves nothing in the browser, and PostHog
 does not store network addresses. If you leave your email there for the discount, it is kept in PostHog and used only for
 that message. To have it deleted, write to the link below.
+
+## Payments
+
+The subscription is not on sale yet. When it opens, Paddle.com will take the payments as the seller. You will give your name, email,
+country and card details to Paddle, under [its own policy](https://www.paddle.com/legal/privacy). We will see your email, country and
+what you bought, not the card number.
 
 ## The Android app
 
