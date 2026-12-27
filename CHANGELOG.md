@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.9.0 (2026-12-28)
+
+- Duetto for the computer is an app of its own now: Linux (.deb, .rpm and AppImage, Intel/AMD and ARM), Windows and macOS. From a laptop
+  you see the team that works on your main computer, answer it and open its terminals. Everything goes over the same encrypted
+  connection as from the phone.
+- The app has one page, Versions and updates: it shows the version of the app and of the computer and checks both at once.
+- `team app` opens Duetto in a window of its own on the computer where the team works.
+- An account, if you want one: the browser opens, press Connect, nothing to type. `team` offers it once, `team account` does it later.
+  Everything works without an account as before, and nothing is sold yet.
+- `team stats` shows what the team has done in a week, a month or all the time: tasks, tests, and what the review sent back.
+  `team stats month --page` makes a page to send or print.
+- In the morning your phone says what was done yesterday. `team settings digest false` turns it off.
+- `team memory --together WORDS` searches the memory of all projects of this computer.
+- `team support` says where to ask and writes a file with checks to attach. It holds no code and no conversations.
+- The terminal shows how much of the goal is done and names an agent that waits for your answer, with the key that opens it. On a
+  narrow terminal the hints below are no longer cut in the middle.
+- The apps have a new look with more room. More is sorted into groups, a question says which agent asks it, and the account is
+  connected with one button there.
+- Android: the Back button and the gesture go one screen back instead of closing the app.
+- After an update of Duetto an open terminal in the app looked alive, but what you typed was lost. Now it closes and says so.
+- A pairing link that was used or is too old says so, instead of blaming your connection.
+
 ## 0.8.12 (2026-12-27)
 
 - Phone app: "Send now" no longer stops the work of Claude. The message is read at once, and a command that was running goes on in the

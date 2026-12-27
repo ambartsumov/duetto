@@ -2,8 +2,8 @@
 
 [Русский](PRIVACY.ru.md)
 
-Duetto has no server and no accounts, and neither the program nor the app sends telemetry. The author
-gets nothing from them: no code, no conversations, no statistics about you.
+Duetto works without an account, and neither the program nor the app sends telemetry. Your code, conversations and
+files never go to the author. If you create an account, the server of Duetto keeps what is listed under "The account".
 
 ## What stays on your computer
 
@@ -16,6 +16,7 @@ gets nothing from them: no code, no conversations, no statistics about you.
 | When | Where to | What it sees |
 | --- | --- | --- |
 | Always | The makers of the agents you use (Anthropic, OpenAI and others) | What the agents read and write for you, under your account and their terms. Duetto sends them nothing beside that. |
+| You connected the computer to an account | The server of Duetto at Cloudflare (`api.duettocode.com`) | The computer's name once, then twice a day a random number of this installation, to renew the permission of your plan. |
 | Installation and updates | GitHub, PyPI, Astral | Your network address and what is downloaded. Checking for updates is turned off with `team settings updates off`. |
 | You opened the phone app | GitHub Pages, where the app is kept | The network address of the phone. |
 | You connected a phone | Public iroh relays (`*.relay.n0.iroh.link`), address servers of Google, Cloudflare and Nextcloud | Network addresses, the time and amount of traffic. The content is encrypted between the phone and the computer. |
@@ -24,6 +25,12 @@ gets nothing from them: no code, no conversations, no statistics about you.
 | You opened a local site from the computer on the phone | Hugging Face, where an empty page for it is kept | The network address of the phone. The site itself goes through the encrypted connection. |
 | You dictate | The speech recognition of your phone or browser | What you say while the microphone is on, under the terms of its maker. |
 | You turned on speech recognition on the computer | Hugging Face, once, for the model | The computer's network address. From then on your computer recognises the speech: the sound goes only to it and is not kept. |
+
+## The account
+
+An account is optional. If you create one, the server of Duetto at Cloudflare keeps your email, name, GitHub login and
+number, the names of connected computers, the browsers you are signed in with, and dates. You can download or delete
+this data in the account. `team account out` disconnects a computer.
 
 ## The website
 

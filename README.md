@@ -141,6 +141,9 @@ team status --json                    # the same, for scripts
 team log -f                           # follow the team's messages and events
 team report                           # report of the last finished goal
 team diag                             # what is wrong, and the team's metrics
+team support                          # what to write to us and what to attach; sends nothing
+team stats month --page               # a report as a page to send or print
+team memory --together WORDS          # search the memory of all your projects
 team memory "csv export"              # search the project memory
 team resources                        # CPU, memory, GPU, disk and reservations
 team exp                              # experiments and their runs
@@ -207,6 +210,26 @@ There is no server of ours. The phone and the computer find each other through p
 the networks allow it; otherwise the relay carries the data, slower. Everything is encrypted between the two with keys that
 only they have. A connected phone can do everything you can do on the computer, so turn on the face or fingerprint lock in
 the app. `team phone list` shows the phones, `team phone forget NAME` takes one out, `team phone off` switches it all off.
+
+## On your laptop
+
+The desktop app shows the team that works on another computer: the conversation, the tasks, files and terminals. Install it
+from the [latest release](https://github.com/ambartsumov/duetto/releases/latest), or in one click from
+[the site](https://duettocode.com/download.html#computer):
+
+| System | File |
+|---|---|
+| Windows 10, 11 | `Duetto-windows-x64.exe` or `.msi` |
+| macOS, Apple silicon and Intel | `Duetto-macos.dmg` |
+| Ubuntu, Debian, Mint | `Duetto-linux-x64.deb`, `Duetto-linux-arm64.deb` |
+| Fedora, openSUSE | `Duetto-linux-x64.rpm`, `Duetto-linux-arm64.rpm` |
+| Other Linux | `Duetto-linux-x64.AppImage`, `Duetto-linux-arm64.AppImage` |
+
+It has no paid signature of Microsoft and Apple yet, so the system asks once: on Windows **More info** → **Run anyway**, on a Mac
+System Settings → Privacy & Security → **Open Anyway**.
+
+Then on your phone: **More** → **Connected devices** → **Add a device**, choose the permissions and open the link on the laptop
+within ten minutes. On the computer where the team works, `team app` opens the same in a window of its own.
 
 ## How it works
 
