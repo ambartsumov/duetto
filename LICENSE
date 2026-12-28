@@ -2,13 +2,15 @@ Duetto License
 
 Copyright (c) 2026 ambartsumov. All rights reserved.
 
-This license covers Duetto version 0.8.0 and later ("the Software"): the
+This license covers Duetto version 0.9.1 and later ("the Software"): the
 programs, texts, pictures and the logo. By installing or using the Software you
 accept it. If you do not, do not install or use it.
 
-1. What you may do. You may install and use the Software free of charge, for
-   personal and commercial work, on any number of devices that you control.
-   What you make with it is yours.
+1. What you may do. You may install and use the Software for personal and
+   commercial work on devices that you control. The Free plan is free of
+   charge. What the paid plans add needs a trial, a subscription or a
+   permission given by the copyright holder. What you make with the Software
+   is yours, whatever the plan.
 
 2. What you may not do without written permission of the copyright holder:
    a) copy the Software for others, publish, sell, rent, sublicense or host it;
@@ -16,7 +18,8 @@ accept it. If you do not, do not install or use it.
    c) decompile, disassemble or otherwise try to obtain its source code, except
       where the law gives you that right and it cannot be waived;
    d) remove or change copyright and license notices;
-   e) use the name Duetto or its logo for another product.
+   e) use the name Duetto or its logo for another product;
+   f) work around the check of the plan.
 
 3. Other software. The Software includes and downloads open-source components
    under their own licenses, listed in THIRD_PARTY_NOTICES.txt. This license does
@@ -38,6 +41,7 @@ accept it. If you do not, do not install or use it.
    delete your copies.
 
 Versions up to and including 0.7.1 were published under the MIT License; that
-license stays in force for them.
+license stays in force for them. Versions 0.8.0 to 0.9.0 stay under the
+license they were published with, free of charge.
 
 Permission requests: https://t.me/slavikam

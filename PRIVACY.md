@@ -41,8 +41,8 @@ that message. To have it deleted, write to the link below.
 
 ## Payments
 
-The subscription is not on sale yet. When it opens, a payment company will take the payments, and this page will name it first.
-We will see your email, country and what you bought, not the card number.
+Payments are taken by [Pocketsflow, Inc.](https://www.pocketsflow.com/privacy) (United States), the legal seller of the subscription. The card number goes
+to its page and never to us. We keep the plan, the amount, the currency, the date and the number of the payment. Your email may be seen by both.
 
 ## The Android app
 

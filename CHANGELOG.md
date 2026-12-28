@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.1 (2026-12-28)
+
+- The apps show what an agent says while it works, not only its answers, and what it is doing right now with the seconds running.
+- Every agent has its own meters: how full its context is, and how much of the 5-hour and weekly limits is used. Duetto reads them on
+  your computer, from what Claude Code and Codex write there. It asks their servers nothing. Claude's appear after its first answer.
+- A message says what became of it: sending, delivered, in the queue, read.
+- Plans: Free is one agent, Solo adds work from the phone, Pro is several agents, Max has the most. Connect an account and Pro is open
+  for 30 days without a card. What you buy or cancel is known in the terminal and in the apps within seconds.
+- Without a network a paid plan works for up to 14 days. When a plan ends, your projects, tasks and memory stay.
+- A connection dropped on the way to the account server is tried again.
+- What you send to a terminal in the first moment after it opens is no longer lost.
+
 ## 0.9.0 (2026-12-28)
 
 - Duetto for the computer is an app of its own now: Linux (.deb, .rpm and AppImage, Intel/AMD and ARM), Windows and macOS. From a laptop

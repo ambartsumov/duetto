@@ -945,7 +945,7 @@ pkg-config 0.3.34 (MIT OR Apache-2.0)
 regex 1.13.2 (MIT OR Apache-2.0)
 regex-automata 0.4.19 (MIT OR Apache-2.0)
 regex-lite 0.1.9 (MIT OR Apache-2.0)
-regex-syntax 0.9.0 (MIT OR Apache-2.0)
+regex-syntax 0.9.1 (MIT OR Apache-2.0)
 rtcp 0.17.4 (MIT/Apache-2.0)
 rtp 0.17.4 (MIT/Apache-2.0)
 rustc_version 0.4.1 (MIT OR Apache-2.0)
@@ -1440,7 +1440,7 @@ num-traits 0.2.19 (MIT OR Apache-2.0)
 regex 1.13.2 (MIT OR Apache-2.0)
 regex-automata 0.4.19 (MIT OR Apache-2.0)
 regex-lite 0.1.9 (MIT OR Apache-2.0)
-regex-syntax 0.9.0 (MIT OR Apache-2.0)
+regex-syntax 0.9.1 (MIT OR Apache-2.0)
 
 Copyright (c) 2014 The Rust Project Developers
 
@@ -4453,7 +4453,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 filedescriptor 0.8.3 (MIT)
-portable-pty 0.9.0 (MIT)
+portable-pty 0.9.1 (MIT)
 
 MIT License
 
@@ -8382,7 +8382,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 rand 0.9.5 (MIT OR Apache-2.0)
-rand_chacha 0.9.0 (MIT OR Apache-2.0)
+rand_chacha 0.9.1 (MIT OR Apache-2.0)
 
 Apache License
                         Version 2.0, January 2004
@@ -8562,7 +8562,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 
 rand 0.9.5 (MIT OR Apache-2.0)
-rand_chacha 0.9.0 (MIT OR Apache-2.0)
+rand_chacha 0.9.1 (MIT OR Apache-2.0)
 rand_core 0.6.4 (MIT OR Apache-2.0)
 rand_core 0.9.5 (MIT OR Apache-2.0)
 
@@ -11095,7 +11095,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-untrusted 0.9.0 (ISC)
+untrusted 0.9.1 (ISC)
 
 // Copyright 2015-2016 Brian Smith.
 //
