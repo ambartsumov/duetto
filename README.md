@@ -11,7 +11,7 @@ review each other's work, run the tests, commit, push and wait for CI. Each agen
 terminal UI with all of its own tools, MCP servers, hooks and limits. `team` adds a shared board, a way
 for the agents to talk, and a control panel.
 
-**What happens when a CSV contains February 30?** In the sample project, the importer silently changes it to March 2. [Open the interactive demo](https://ambartsumov.github.io/duetto/?demo) and switch between Claude and Codex to follow the fix. No installation required.
+**What happens when a CSV contains February 30?** In the sample project, the importer silently changes it to March 2. [Open the interactive demo](https://ambartsumov.github.io/duetto/?demo) and switch between Claude and Codex to follow the fix. No installation required. [Reproduce the bug in Node.js and test your reviewer](docs/february-30.md).
 
 [Install Duetto](https://duettocode.com/download.html?utm_source=github&utm_medium=organic&utm_campaign=jan27&utm_content=readme_en) · [Compare plans](https://duettocode.com/pricing.html) · 30 days of Pro without a card. One agent stays free. Provider subscriptions are separate.
 
