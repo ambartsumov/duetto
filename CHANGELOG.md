@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.9.2 (2026-12-30)
+
+- Dictation runs on the phone or computer itself, also without a network. Download the languages you need, about 33 MB each; some
+  can be mixed in one sentence. In the terminal and the desktop app `Alt+V` starts it, `team voice` downloads languages for the terminal.
+- Duetto tells you about a new version with a notification, and after an update shows what is new: in the terminal, on the computer
+  and on the phone. `team news` shows it again.
+- Screens of the apps open at the tap, not after the computer has answered. Folders you have opened before are there without waiting.
+- Messages that wait for an agent stand above the message field. Edit them, cancel them or send them now. None shows up twice any more.
+- Hand work over from one agent to the other: choose what goes along, read the text, then send it.
+- `team away 3h --tasks 5` limits work without you by time and number of tasks. `team pause` and `team resume` pause the team and start it again.
+- `team undo` puts files back as they were before a task. What is there now is saved first.
+- Any agent that speaks ACP can join a team: `team agents add "opencode acp"`. More in docs/acp.md.
+- The apps have a section that is yours to set: the first screen, the size of text, swiping between agents, what Enter does, less
+  motion, and what the home screen shows. Every device keeps its own.
+- The home screen says what has changed since you last looked.
+- The dark theme is truly black now, and lists and settings are grouped with the same spacing everywhere.
+- Swiping between agents also works over tables. On a computer the arrow keys switch them.
+- An answer from the phone cannot land on another question any more. Several choices can be ticked one after another.
+- How full a conversation is counts up to the point where the agent compacts it.
+- A warning that memory runs low comes once from a computer, not from each of its teams.
+- `?demo&practice` on the app's page is a small task to try without installing anything.
+- The free trial of Pro is 14 days for new accounts. Accounts made before 2027 keep their 30.
+- Ask for a refund next to the payment in your account.
+
 ## 0.9.1 (2026-12-28)
 
 - The apps show what an agent says while it works, not only its answers, and what it is doing right now with the seconds running.

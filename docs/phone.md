@@ -60,16 +60,18 @@ If the switch for **Over other apps** is grey, open Android's page about the Due
 
 ## Dictation
 
-At first the phone itself recognises speech, one language at a time. Depending on the phone, the sound may go to the maker of
-its keyboard or browser.
+**More → Speech recognition** downloads a language: about 33 MB, once. English, Russian and Ukrainian come together, so one
+sentence may mix them. From then on this device recognises speech by itself, also without a network, and the sound stays on it.
+The same page downloads a language to your computer, for the terminal, for voice messages in Telegram and for phones that have none.
 
-**More → Speech recognition on the computer** downloads a model of 574 MB to your computer. Once it is there and while the
-phone is connected, the sound goes only to your computer, is not kept, and one sentence may mix languages. When there is no
-connection, or the computer is not ready to recognise speech, the phone does it itself again, as at first. On a computer with
-few processor cores the text can come several seconds late.
+Until a language is there the phone's own recognition does it, one language at a time. Depending on the phone, the sound may go to
+the maker of its keyboard or browser.
 
-The computer needs a processor with AVX2, FMA, F16C and BMI2 (most made since 2015) or an ARM one with dot product and FP16, such
-as Apple's. On others, and with an ordinary installation from source, the app does not offer it.
+In a browser on a computer and in the desktop app `Alt+V` starts dictation and ends it. The words appear in the message field, you
+read them and send. In the terminal it is `Alt+V` too, `Esc` gives it up. `team voice` lists the languages, `team voice ru`
+downloads one. To hear you the terminal needs one of `parec`, `arecord`, `pw-record` or `ffmpeg` on Linux, `sox` or `ffmpeg` on a Mac.
+
+The recognition is [TinyASR](https://github.com/dkaraush/tinyasr) with the models of Telegram.
 
 ## Confirming commands
 

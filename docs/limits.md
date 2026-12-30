@@ -32,9 +32,8 @@ What Duetto cannot do yet, or does worse than you might expect.
 - On an iPhone Duetto is a web page on the Home Screen, not an App Store app. It has not been tested on a real iPhone yet.
   Notifications there work only from the Home Screen.
 - The Android app is installed from a file, not from Google Play, so Android warns about it.
-- Speech recognition on the computer uses one large model (574 MB). With few processor cores the
-  text is several seconds late. It needs AVX2, FMA, F16C and BMI2, or ARM with dot product and FP16, and a ready-made
-  build of Duetto. On Macs with an Intel processor it has not been tried on a real machine.
+- Dictation recognises the languages you have downloaded, about 33 MB for a language or a group of them. In the browser, on real
+  phones and on Macs it is new: it has been tried in Chromium on Linux with recorded speech.
 
 ## Confirming commands
 

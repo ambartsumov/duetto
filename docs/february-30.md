@@ -49,3 +49,4 @@ The shape check excludes other date formats. UTC keeps the comparison independen
 The reference script passed all 12 checks on Node.js 24.24.0 in UTC, Asia/Kuala_Lumpur and America/Los_Angeles. Those are results for the script above. The two-agent exercise is yours to try.
 
 [Explore a related sample session in the browser](https://ambartsumov.github.io/duetto/?demo) · [Duetto setup and usage](../README.md)
+

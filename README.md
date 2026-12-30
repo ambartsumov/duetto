@@ -2,22 +2,55 @@
 
 # Duetto
 
-English · [Русский](README.ru.md) · [Website](https://duettocode.com/)
+**English** · [Русский](README.ru.md) · [Download](https://duettocode.com/download.html) · [Pricing](https://duettocode.com/pricing.html)
 
-Claude Code, Codex and more agents work as one engineering team in any folder, with one command: `team`.
+**Give Claude Code and Codex one task.** Start in your terminal, follow progress on your laptop and answer questions from your phone. The project stays on your computer.
 
-You give one goal. The agents split it by what each does best, work in parallel, message each other,
-review each other's work, run the tests, commit, push and wait for CI. Each agent runs in its own real
-terminal UI with all of its own tools, MCP servers, hooks and limits. `team` adds a shared board, a way
-for the agents to talk, and a control panel.
+**What happens when a CSV contains February 30?** In the sample project, the importer silently changes it to March 2. [Open the interactive demo](https://ambartsumov.github.io/duetto/?demo&practice) and switch between Claude and Codex to follow the fix. No installation required. [Reproduce the bug in Node.js and test your reviewer](docs/february-30.md).
 
-**What happens when a CSV contains February 30?** In the sample project, the importer silently changes it to March 2. [Open the interactive demo](https://ambartsumov.github.io/duetto/?demo) and switch between Claude and Codex to follow the fix. No installation required. [Reproduce the bug in Node.js and test your reviewer](docs/february-30.md).
+![Two agents working in Duetto](docs/screen.svg)
 
-[Install Duetto](https://duettocode.com/download.html?utm_source=github&utm_medium=organic&utm_campaign=jan27&utm_content=readme_en) · [Compare plans](https://duettocode.com/pricing.html) · 30 days of Pro without a card. One agent stays free. Provider subscriptions are separate.
+## Try it in a project
 
-![Claude Code and Codex side by side in one terminal](docs/screen.svg)
+Open a terminal on macOS, Linux or Ubuntu under WSL2 on Windows. Run:
 
-## Install
+```sh
+curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh
+```
+
+Open a new terminal in your project folder and run `team`. Press **Alt+3** and give the team a goal you can verify.
+
+> CSV export crashes at one million rows. Reproduce the crash, fix it and show peak memory use before and after.
+
+The board shows who owns the fix and who reviews it. One agent can change the exporter while the other builds a load test. When the team needs a decision, the question appears on your paired phone too.
+
+## Controls
+
+| Task | Action |
+| --- | --- |
+| Pair a phone | Run `team phone` and scan the QR code |
+| Connect a laptop | [Download the desktop app](https://duettocode.com/download.html#computer) and add a device from your phone |
+| Check your setup | `team doctor` |
+| Inspect token usage | `team tokens` |
+| Link an account | `team account` |
+
+## Plans
+
+Try Pro for 14 days without a card. Claude and ChatGPT subscriptions are separate.
+
+| Plan | Monthly | Features |
+| --- | ---: | --- |
+| Free | $0 | One agent, mobile viewing and approvals |
+| Solo | $4.99 | One agent, mobile control, schedules and digests |
+| Pro | $9.99 | Multiple agents, two teams and reports |
+| Max | $19.99 | Unlimited teams, shared memory and up to 10 computers |
+
+[Annual pricing and comparison](https://duettocode.com/pricing.html) · [Limits](docs/limits.md) · [Support](https://duettocode.com/support.html)
+
+## Reference
+
+<details>
+<summary>Install</summary>
 
 One command for macOS and Linux. Open a terminal and paste:
 
@@ -57,9 +90,11 @@ and updates. To sign in again: `claude auth login`, `codex login` (over SSH `cod
 gets pre-releases, `auto` is the usual way. Every update is checked against the signature of the release, and when a new
 version does not start, the previous one comes back by itself.
 
+After an update the terminal and the apps show what is new; `team news` shows it again. A new version is announced on your phone, too.
+
 **Remove:** `uv tool uninstall duetto`. Claude Code, Codex and your projects stay. If you used the phone, switch it off
 first: `team phone off`, and `team phone approve off` if the phone confirms `sudo`. Two folders of Duetto's own stay until
-you delete them: `~/.config/team` (settings, mods, paired phones) and `~/.local/share/duetto` (the speech model, 574 MB, and
+you delete them: `~/.config/team` (settings, mods, paired phones) and `~/.local/share/duetto` (speech languages, about 40 MB each, and
 downloaded releases).
 
 The command is `team`; `duetto` is an alias for the same thing. To let the lead watch GitHub CI, also install
@@ -79,7 +114,10 @@ Keep projects in the WSL home folder (`~/code/...`), not under `/mnt/c`: file ac
 times slower. Windows Terminal shows the panes and handles the mouse. VS Code opens the same folder
 with `code .` from WSL.
 
-## Use
+</details>
+
+<details>
+<summary>Use</summary>
 
 ```sh
 cd ~/code/my-project
@@ -94,8 +132,13 @@ terminal. The wheel scrolls its history, a drag copies its text, a double click 
 | `Alt+1` `Alt+2` `Alt+3`, click on a tab | switch between the agents and the panel |
 | `Alt+0` | agents side by side, or one on the full width |
 | `PageUp` `PageDown` | scroll the history |
+| `Alt+V` | dictate into the agent's line or the panel; again to finish, `Esc` to give it up |
 | `Alt+R` twice | restart a hanging agent; its conversation goes on |
 | `Ctrl+Q` | close the screen; the agents keep working |
+
+Leaving? `team away 3h --tasks 5` limits work without you by time and number of tasks, `team pause` and `team resume` hold the
+team and let it go on, `team undo` puts files back as they were before a task. Any agent that speaks ACP can join:
+[docs/acp.md](docs/acp.md).
 
 When something is stuck: `team fix`, or `team fix codex` for one agent. Teams in one folder share its files and
 settings, not tasks or file leases, so give them separate parts of the project.
@@ -161,7 +204,10 @@ team --worktrees                      # give each agent its own git worktree and
 The first time you start the team in a new folder, Claude Code and Codex each ask whether you trust
 that folder. Answer the question once in each agent's terminal.
 
-## More agents and their roles
+</details>
+
+<details>
+<summary>More agents and their roles</summary>
 
 ```sh
 team agents                           # who is on the team, installed programs, ready-made roles
@@ -180,7 +226,10 @@ Ready-made roles: `architect`, `builder`, `reviewer`, `tester`, `designer`, `res
 are matched with them, so English fits best. `opencode` uses the models you set up in OpenCode. The list belongs to this
 folder; `--global` changes it for every folder without a list of its own. Every agent spends the limit of its own account.
 
-## On your phone
+</details>
+
+<details>
+<summary>On your phone</summary>
 
 On the computer:
 
@@ -208,14 +257,17 @@ Connect more computers the same way and switch between them at the top.
 | Its screen, at the top right | the agent's real terminal, for menus and questions |
 | Terminal | a shell in any folder; it keeps running when you leave. A program that asks for a password gets a hidden field |
 | Files | look at, search, download and send files |
-| More | usage limits, connected phones, notifications when an agent asks or a goal is done, face or fingerprint lock, speech recognition on your own computer: several languages in one sentence |
+| More | usage limits, connected phones, notifications when an agent asks or a goal is done, face or fingerprint lock, speech recognition on the phone itself, also without a network: several languages in one sentence |
 
 There is no server of ours. The phone and the computer find each other through public relays and then talk directly where
 the networks allow it; otherwise the relay carries the data, slower. Everything is encrypted between the two with keys that
 only they have. A connected phone can do everything you can do on the computer, so turn on the face or fingerprint lock in
 the app. `team phone list` shows the phones, `team phone forget NAME` takes one out, `team phone off` switches it all off.
 
-## On your laptop
+</details>
+
+<details>
+<summary>On your laptop</summary>
 
 The desktop app shows the team that works on another computer: the conversation, the tasks, files and terminals. Install it
 from the [latest release](https://github.com/ambartsumov/duetto/releases/latest), or in one click from
@@ -235,7 +287,10 @@ System Settings → Privacy & Security → **Open Anyway**.
 Then on your phone: **More** → **Connected devices** → **Add a device**, choose the permissions and open the link on the laptop
 within ten minutes. On the computer where the team works, `team app` opens the same in a window of its own.
 
-## How it works
+</details>
+
+<details>
+<summary>How it works</summary>
 
 - **Together.** The agents share a task board and message each other. They propose how to split a goal, the lead (Claude
   by default) makes tasks out of it, each with someone who does it and someone else who reviews it.
@@ -257,7 +312,10 @@ telemetry. It uses the network for its updates and, if you connect them, for you
 
 What the agents need is passed to them at the start, so `team` never edits your global Claude Code or Codex configuration.
 
-## Safety
+</details>
+
+<details>
+<summary>Safety</summary>
 
 At the first start Duetto asks what the agents may do. Change it later with `team settings access auto`, `ask` or `full`, or
 on the phone; it applies from the next start of an agent.
@@ -275,7 +333,10 @@ you trust, and keep anything that matters under version control.
 If your projects folder is synced (Syncthing, Dropbox and similar), exclude `.team/`: syncing a live
 SQLite file between machines corrupts it.
 
-## Configuration
+</details>
+
+<details>
+<summary>Configuration</summary>
 
 `~/.config/team/config.toml` (global) and `<project>/.team/config.toml` (per project). If a project's file names programs to
 run, `team` shows them and asks once before it starts anything; it asks again when they change.
@@ -315,10 +376,15 @@ that agent, choices of an agent come as buttons, photos and files land on the co
 `/go` work. Commands that wait for your finger are only announced there. Whoever controls your Telegram account can give the agents
 orders, so turn on Telegram's two-step verification. Without the phone app, `team telegram` sets up a bot for one chat.
 
-## More
+</details>
+
+<details>
+<summary>More</summary>
 
 [Phone, permissions and confirming commands](docs/phone.md) · [Settings, rules and mods](docs/settings.md) ·
 [Known limits](docs/limits.md) · [Upgrading and recovery](docs/operations.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md)
+
+</details>
 
 ## Contact
 
@@ -327,7 +393,7 @@ Ideas, feedback or collaboration: [t.me/slavikam](https://t.me/slavikam). Bugs g
 
 ## License
 
-Free to use, for work too. The source code is closed: see [LICENSE](LICENSE). Versions up to 0.7.1 were published under
+The source code is closed: see [LICENSE](LICENSE). Versions up to 0.7.1 were published under
 the MIT license. Open-source components are listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 
 Duetto is an independent product. It is not made, endorsed or supported by Anthropic or OpenAI. Claude and Claude Code
