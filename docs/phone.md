@@ -67,8 +67,8 @@ The same page downloads a language to your computer, for the terminal, for voice
 Until a language is there the phone's own recognition does it, one language at a time. Depending on the phone, the sound may go to
 the maker of its keyboard or browser.
 
-In a browser on a computer and in the desktop app `Alt+V` starts dictation and ends it. The words appear in the message field, you
-read them and send. In the terminal it is `Alt+V` too, `Esc` gives it up. `team voice` lists the languages, `team voice ru`
+In a browser on a computer and in the desktop app `Alt+V` starts dictation and ends it. The words appear in the message field
+where the cursor stands, also between words already there. You read them and send. In the terminal it is `Alt+V` too, `Esc` gives it up. `team voice` lists the languages, `team voice ru`
 downloads one. To hear you the terminal needs one of `parec`, `arecord`, `pw-record` or `ffmpeg` on Linux, `sox` or `ffmpeg` on a Mac.
 
 The recognition is [TinyASR](https://github.com/dkaraush/tinyasr) with the models of Telegram.

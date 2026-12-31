@@ -83,6 +83,8 @@ team
 | Linux | x86-64 и ARM с tmux 3.3+: Ubuntu 24.04+, Debian 12+, Fedora, Arch и другие |
 | Windows | только внутри [WSL2](https://learn.microsoft.com/ru-ru/windows/wsl/install), см. ниже |
 
+Видеокарта не нужна. Сам Duetto занимает около 90 МБ памяти на команду, остальное берут Claude Code и Codex.
+
 **Если что-то не так.** `team doctor` покажет, чего не хватает. Команду установки можно запускать повторно: она
 починит и обновит. Войти заново: `claude auth login`, `codex login` (по SSH `codex login --device-auth`).
 

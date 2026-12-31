@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.3 (2026-12-31)
+
+- The light theme is white. Buttons, text sizes and corners follow one scale in the app, on the site and in Android.
+- While something loads, its shape is on the screen. When it does not come, the app says why and offers to try again.
+- Sending files to the computer shows the progress. Empty folders and a search without results say so.
+- Android: the first start without a connected computer no longer ends in an error on the page.
+- A check that takes too long is ended together with its group of processes. Before, they went on in the background.
+- When a team's window is gone, its service ends too and is not started again every minute.
+- The service of a team no longer collects open files and memory when it runs for days.
+- A full disk is reported as a full disk. What was saved before stays; the unfinished write is undone.
+- Security updates of the packages Duetto is built from.
+
 ## 0.9.2 (2026-12-30)
 
 - Dictation runs on the phone or computer itself, also without a network. Download the languages you need, about 33 MB each; some

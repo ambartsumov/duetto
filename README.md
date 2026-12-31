@@ -82,6 +82,8 @@ The first time in a folder, each agent asks whether you trust it, and Claude Cod
 | Linux | x86-64 and ARM with tmux 3.3+: Ubuntu 24.04+, Debian 12+, Fedora, Arch and others |
 | Windows | inside [WSL2](https://learn.microsoft.com/windows/wsl/install) only, see below |
 
+No graphics card is needed. Duetto itself takes about 90 MB of memory for each team; Claude Code and Codex use the rest.
+
 **If something is wrong.** `team doctor` shows what is missing. Running the install command again is safe: it repairs
 and updates. To sign in again: `claude auth login`, `codex login` (over SSH `codex login --device-auth`).
 
