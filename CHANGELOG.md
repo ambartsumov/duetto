@@ -22,7 +22,7 @@
 - Messages that wait for an agent stand above the message field. Edit them, cancel them or send them now. None shows up twice any more.
 - Hand work over from one agent to the other: choose what goes along, read the text, then send it.
 - `team away 3h --tasks 5` limits work without you by time and number of tasks. `team pause` and `team resume` pause the team and start it again.
-- `team undo` puts files back as they were before a task. What is there now is saved first.
+- `team undo` lists the tasks you can go back from, `team undo 3 --yes` puts files back as they were before task 3. What is there now is saved first.
 - Any agent that speaks ACP can join a team: `team agents add "opencode acp"`. More in docs/acp.md.
 - The apps have a section that is yours to set: the first screen, the size of text, swiping between agents, what Enter does, less
   motion, and what the home screen shows. Every device keeps its own.

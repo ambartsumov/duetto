@@ -18,7 +18,7 @@ Open a terminal on macOS, Linux or Ubuntu under WSL2 on Windows. Run:
 curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh
 ```
 
-Open a new terminal in your project folder and run `team`. Press **Alt+3** and give the team a goal you can verify.
+Open a new terminal in your project folder and run `team`. Switch to the team panel in the last tab (**Alt+2** with one agent, **Alt+3** with two), and give the team a goal you can verify.
 
 > CSV export crashes at one million rows. Reproduce the crash, fix it and show peak memory use before and after.
 
@@ -36,7 +36,7 @@ The board shows who owns the fix and who reviews it. One agent can change the ex
 
 ## Plans
 
-Try Pro for 14 days without a card. Claude and ChatGPT subscriptions are separate.
+Run `team account` to connect. The standard Pro trial lasts 14 days without a card. Check [your account](https://duettocode.com/account.html) for your dates. If you can request a refund, **Ask for a refund** appears next to the payment under **Payments**. Claude and ChatGPT subscriptions are separate.
 
 | Plan | Monthly | Features |
 | --- | ---: | --- |
@@ -58,7 +58,7 @@ One command for macOS and Linux. Open a terminal and paste:
 curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh
 ```
 
-You need two accounts that can use the agents: Claude for Claude Code and ChatGPT for Codex. The installer adds
+To use both default agents, you need two accounts: Claude for Claude Code and ChatGPT for Codex. The installer adds
 only what is missing and leaves the rest as it is:
 
 1. `tmux` and `git`, with Homebrew on a Mac (it is installed too if you have none) and with your system's package
@@ -82,7 +82,7 @@ The first time in a folder, each agent asks whether you trust it, and Claude Cod
 | Linux | x86-64 and ARM with tmux 3.3+: Ubuntu 24.04+, Debian 12+, Fedora, Arch and others |
 | Windows | inside [WSL2](https://learn.microsoft.com/windows/wsl/install) only, see below |
 
-No graphics card is needed. Duetto itself takes about 90 MB of memory for each team; Claude Code and Codex use the rest.
+The terminal with cloud agents needs no dedicated GPU. In the 0.9.3 audit, Duetto used about 90 MB of memory per team, excluding the agents themselves.
 
 **If something is wrong.** `team doctor` shows what is missing. Running the install command again is safe: it repairs
 and updates. To sign in again: `claude auth login`, `codex login` (over SSH `codex login --device-auth`).
@@ -96,7 +96,7 @@ After an update the terminal and the apps show what is new; `team news` shows it
 
 **Remove:** `uv tool uninstall duetto`. Claude Code, Codex and your projects stay. If you used the phone, switch it off
 first: `team phone off`, and `team phone approve off` if the phone confirms `sudo`. Two folders of Duetto's own stay until
-you delete them: `~/.config/team` (settings, mods, paired phones) and `~/.local/share/duetto` (speech languages, about 40 MB each, and
+you delete them: `~/.config/team` (settings, mods, paired phones) and `~/.local/share/duetto` (speech languages, sizes vary by language, and
 downloaded releases).
 
 The command is `team`; `duetto` is an alias for the same thing. To let the lead watch GitHub CI, also install
@@ -131,21 +131,22 @@ terminal. The wheel scrolls its history, a drag copies its text, a double click 
 
 | Key | Does |
 |---|---|
-| `Alt+1` `Alt+2` `Alt+3`, click on a tab | switch between the agents and the panel |
+| `Alt+1`–`Alt+9`, click on a tab | switch between the agents and the panel |
 | `Alt+0` | agents side by side, or one on the full width |
 | `PageUp` `PageDown` | scroll the history |
 | `Alt+V` | dictate into the agent's line or the panel; again to finish, `Esc` to give it up |
 | `Alt+R` twice | restart a hanging agent; its conversation goes on |
 | `Ctrl+Q` | close the screen; the agents keep working |
 
-Leaving? `team away 3h --tasks 5` limits work without you by time and number of tasks, `team pause` and `team resume` hold the
-team and let it go on, `team undo` puts files back as they were before a task. Any agent that speaks ACP can join:
-[docs/acp.md](docs/acp.md).
+- `team voice` lists dictation languages. `team voice ru` downloads the shared Russian, English and Ukrainian pack. Recognition runs locally after download.
+- `team away 3h --tasks 5` pauses the team after three hours or five completed tasks, whichever comes first. Use `team pause` and `team resume` for manual control. Running processes may continue.
+- `team undo` lists up to 20 recent Git checkpoints. Preview the changes with `team undo 3`. To restore files from the checkpoint for task 3, run `team undo 3 --yes`. Duetto saves the current state first. Check the full file list for changes by other contributors.
+- Run `team agents add "opencode acp"` to connect OpenCode over ACP. [Agent setup](docs/acp.md).
 
 When something is stuck: `team fix`, or `team fix codex` for one agent. Teams in one folder share its files and
 settings, not tasks or file leases, so give them separate parts of the project.
 
-Type a goal in the panel (`Alt+3`) and press Enter. Then watch, or talk to them:
+Type a goal in the panel and press Enter. Then watch, or talk to them:
 
 ![The panel: what the agents write to each other, and the line for your goals](docs/panel.svg)
 
@@ -255,16 +256,17 @@ Connect more computers the same way and switch between them at the top.
 | Team | the goal, who worked on what and when, questions to you; the line below gives a new goal, `/` the team's commands |
 | On a schedule | goals the computer gives by itself, every day or on some days, also to a closed team |
 | Changes | what is different in the project, file by file, and the last commits |
-| An agent | the conversation; write, dictate, attach photos and files, stop it, `/` its own commands; hold a message to copy it or have it read aloud; swipe to the next agent |
+| An agent | the conversation; write, dictate, attach photos and files, stop it, `/` its own commands; use **Copy** or **More → Read aloud** below a reply; swipe to the next agent |
 | Its screen, at the top right | the agent's real terminal, for menus and questions |
 | Terminal | a shell in any folder; it keeps running when you leave. A program that asks for a password gets a hidden field |
 | Files | look at, search, download and send files |
 | More | usage limits, connected phones, notifications when an agent asks or a goal is done, face or fingerprint lock, speech recognition on the phone itself, also without a network: several languages in one sentence |
 
-There is no server of ours. The phone and the computer find each other through public relays and then talk directly where
-the networks allow it; otherwise the relay carries the data, slower. Everything is encrypted between the two with keys that
-only they have. A connected phone can do everything you can do on the computer, so turn on the face or fingerprint lock in
-the app. `team phone list` shows the phones, `team phone forget NAME` takes one out, `team phone off` switches it all off.
+**Queue and handoff.** Above the input, edit a waiting message, cancel it or send it now. Tap **More** under an agent’s reply and choose **Hand off** for the recipient. Select what to include with the text, such as the goal, last test result or open question. Choose **Add to draft**, review the text and send it.
+
+**More → Customize.** Choose the first screen, text size, Enter behavior, swipes, motion and home screen content. Each device saves its own settings. File uploads show progress.
+
+Access depends on the plan and device permissions. The connection is encrypted end to end, directly or through a relay. A device with full access and control can open a terminal as you. Enable the app lock. `team phone list` lists devices, `team phone forget NAME` revokes access and `team phone off` stops the service.
 
 </details>
 
@@ -296,10 +298,9 @@ within ten minutes. On the computer where the team works, `team app` opens the s
 
 - **Together.** The agents share a task board and message each other. They propose how to split a goal, the lead (Claude
   by default) makes tasks out of it, each with someone who does it and someone else who reviews it.
-- **Without your hand on it.** An agent wakes up when something waits for it, but never while you type in its terminal.
-- **No collisions.** Two agents do not edit the same file at the same time.
-- **To the end.** When all is reviewed, the lead runs the full test suite, makes one commit, pushes and waits for CI. What
-  could not be done, such as no remote or no CI, is listed in the report.
+- **Coordination.** The service checks activity before waking an agent. Members of one team can lease files while working on them. Other programs can still edit those files.
+- **Review.** Check the report, changes and test results after review. Publication requires repository access and permission to push.
+
 - **Memory.** Results, decisions and failed attempts stay with the project. The agents look there before they settle a
   question again; so can you, with `team memory`.
 - **Your limits.** Long conversations cost most. Between two tasks an agent whose conversation has become long writes down your
@@ -309,10 +310,7 @@ within ten minutes. On the computer where the team works, `team app` opens the s
 - **Crashes.** A crashed agent starts again in the same window and continues its conversation. One you closed yourself
   stays closed until you run `team`.
 
-Everything stays in the `.team` folder of your project; in a git repository it is kept out of commits. Duetto sends no
-telemetry. It uses the network for its updates and, if you connect them, for your phone and Telegram: [Privacy](PRIVACY.md).
-
-What the agents need is passed to them at the start, so `team` never edits your global Claude Code or Codex configuration.
+Duetto sends no telemetry. The project board lives in `.team`. Personal settings and device keys are stored separately. Updates, account access, speech downloads and connected services use the network. [Privacy](PRIVACY.md).
 
 </details>
 
@@ -325,7 +323,7 @@ on the phone; it applies from the next start of an agent.
 | | What happens | Claude Code | Codex |
 |---|---|---|---|
 | `auto` (recommended) | Ordinary work runs by itself. The agent's own program checks a risky command before it runs | `--permission-mode auto` | `--approve-for-me` |
-| `ask` | Files in the project are edited freely. Other commands wait for your answer in the agent's window, the panel says who waits | `--permission-mode acceptEdits` | `-a on-request -s workspace-write` |
+| `ask` | Files in the project are edited freely. The agent may ask your permission for other actions | `--permission-mode acceptEdits` | `-a on-request -s workspace-write` |
 | `full` | Everything runs at once, with your rights and without a check | `--dangerously-skip-permissions` | `--dangerously-bypass-approvals-and-sandbox` |
 
 These checks belong to Claude Code and Codex. They catch a lot, not everything. OpenCode and other agents follow their own
@@ -340,8 +338,7 @@ SQLite file between machines corrupts it.
 <details>
 <summary>Configuration</summary>
 
-`~/.config/team/config.toml` (global) and `<project>/.team/config.toml` (per project). If a project's file names programs to
-run, `team` shows them and asks once before it starts anything; it asks again when they change.
+`~/.config/team/config.toml` (global) and `<project>/.team/config.toml` (per project). Only personal settings control `access`, `gates` and `updates`. If a project configuration names programs to run, Duetto rejects the file when Git tracks it and asks for confirmation for a local file.
 
 ```toml
 wake_throttle_s = 20          # minimum seconds between two wakes of one agent

@@ -2,20 +2,31 @@
 
 [Русская версия](phone.ru.md)
 
-How to connect a phone is in the [README](../README.md#on-your-phone). This page explains what the app may do, why Android
-asks for each permission, and how to confirm dangerous commands with a finger or a face.
+Run `team phone` on your computer, scan the QR code and open the link.
+On iPhone, copy the key in Safari, add Duetto to the Home Screen, open it from there and paste the key.
+See “On your phone” in the [reference](../README.md#reference) for details.
+
+## Working with a team
+
+- The **What changed** summary on the home screen covers activity since your last visit. To turn off the morning report about yesterday’s work, run `team settings digest false` on the computer.
+- Tap an agent’s name or swipe sideways across the chat, even over a table. The chat shows what the agent is doing and for how long. For Claude Code and Codex, you can also see context and usage meters when the computer has that data.
+- Check the message status to see whether it reached the agent. Above the input field, you can edit a queued message, cancel it or send it now.
+- To continue with another agent, tap **More → Hand off** on a message, choose what to include and review the text before sending.
+- When you send a file to the computer, you can track the upload. If a folder fails to open, check the reason on screen and try again.
+
+Under **More → Customize**, choose the start screen, text sizes and what appears on the home screen. You can also disable swiping and reduce motion. These preferences apply to this device only.
 
 ## Who can do what
 
-A phone connected with the key from `team phone` can do everything you can do at the computer: talk to the agents, open a
-terminal, read and send files. Treat the key like a password. It works once and for ten minutes.
+The key from `team phone` grants full device access. Available actions also depend on your plan.
+Treat the key like a password. It works once and expires in ten minutes.
 
 To let somebody else in, open **More → Connected devices → Add a device** and choose what they may do:
 
 | Access | Allows |
 |---|---|
 | Full access | teams, the terminal, files and settings |
-| Teams only | writing to the agents, setting goals, using their terminals, sending files, seeing the files of the project |
+| Teams only | writing to the agents, setting goals, using their terminals, sending files, viewing project files of running teams |
 | Only look | the chat and the changes, without sending |
 
 **Teams only** is for people you trust: agents run commands on your computer for whoever writes to them, and what they may touch
@@ -36,9 +47,9 @@ of the phone.
 
 ## Updating Duetto on the computer
 
-**More → Duetto update** shows what is new and installs it. The download goes on while the teams work. Then the teams stop for
-about a minute and go on with the same conversations. You can close the app meanwhile. When the new version does not start, the
-computer puts the previous one back and the app shows the reason. Only a phone that may do everything has this page.
+With full access, open **More → Versions and updates** to check both the app and the computer.
+Teams keep working during the download, pause briefly for installation and resume the same conversations.
+If the new version fails to start, the computer restores the previous one. Run `team news` to read the release notes again.
 
 ## Android permissions
 
@@ -56,7 +67,7 @@ The app from `duetto.apk` asks only when you switch a function on. Without a per
 | Installing apps | the app updates itself |
 
 If the switch for **Over other apps** is grey, open Android's page about the Duetto app, tap the three dots and choose
-**Allow restricted settings**. Android does this to every app that was not installed from a store.
+**Allow restricted settings**. This option varies by device.
 
 ## Dictation
 
@@ -64,8 +75,8 @@ If the switch for **Over other apps** is grey, open Android's page about the Due
 sentence may mix them. From then on this device recognises speech by itself, also without a network, and the sound stays on it.
 The same page downloads a language to your computer, for the terminal, for voice messages in Telegram and for phones that have none.
 
-Until a language is there the phone's own recognition does it, one language at a time. Depending on the phone, the sound may go to
-the maker of its keyboard or browser.
+If the phone has no model ready, Duetto may send audio to the connected computer if it has a model installed.
+If neither model is available, the phone or browser may use its own speech service and send audio to that provider.
 
 In a browser on a computer and in the desktop app `Alt+V` starts dictation and ends it. The words appear in the message field
 where the cursor stands, also between words already there. You read them and send. In the terminal it is `Alt+V` too, `Esc` gives it up. `team voice` lists the languages, `team voice ru`
@@ -79,7 +90,7 @@ The recognition is [TinyASR](https://github.com/dkaraush/tinyasr) with the model
 
 The computer needs Linux with `python3` and `openssl`. On macOS this does not work yet.
 
-1. In the app open **More → Confirming commands** and tap **Switch on**. The app shows a command with a code.
+1. On a device with full access, open **More → Confirming commands** and tap **Switch on**. The app shows a command with a code.
 2. Run it on the computer, or tap **Open the terminal** and run it there:
 
    ```sh

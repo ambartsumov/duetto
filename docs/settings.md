@@ -2,9 +2,13 @@
 
 [Русская версия](settings.ru.md)
 
-Settings, rules, agents and mods can be changed in the phone app under **More** and on the computer with the commands below. The
+Settings, rules, agents and mods can be changed under **More** in the phone or desktop app or with the commands below. The
 app offers a few ready values for each setting and the agent programs it finds on the computer; any other value or program is set
 by a command.
+
+Under **More → Customize**, choose the start screen, text sizes for chat, terminal and code, and whether to show the summary and history on the home screen.
+You can also adjust swiping, reduce motion and choose whether to include the goal and question in handoffs.
+If you turn off sending with Enter on desktop, use Ctrl+Enter or ⌘+Enter. Each device keeps its own preferences.
 
 ## Settings
 
@@ -30,7 +34,10 @@ one too. `--global` with a value also drops this folder's own, so that the new o
 | `worktrees` | `on`, `off` | `off` | every agent works in its own copy of the project (git worktree), from the next start |
 | `restart_max` | number | `5` | how many times in a row a crashed agent is started again |
 | `stuck_after_s` | seconds | `1800` | when an agent shows nothing new and uses no processor for this long, you are told |
+| `digest` | `true`, `false` | `true` | morning summary of yesterday’s work on Solo, Pro and Max |
 | `updates` | `auto`, `beta`, `off` | `auto` | new versions of Duetto by themselves, trial versions too, or never |
+
+Use `team settings digest false` to turn off the morning summary.
 
 `access` and `updates` are yours alone and always hold for every folder, so `all default` resets them for every folder too. A
 project cannot set them from its own `.team/config.toml`.
@@ -73,6 +80,8 @@ team agents remove helper
 
 The program of an agent must already be installed. Add `--global` to change the team of every folder that has no list of its own;
 in a folder that has one the command refuses it. The lead can be changed only while the team is stopped.
+
+[Connect over ACP](acp.md) · [Agent limits by plan](limits.md)
 
 ### Programs named by a project
 

@@ -4,16 +4,31 @@
 
 What Duetto cannot do yet, or does worse than you might expect.
 
+## Plans
+
+| Plan | Agents per team | Teams running at once | Computers |
+|---|---|---|---|
+| Free | 1 | 1 | 3 |
+| Solo | 1 | 1 | 3 |
+| Pro | Unlimited | 2 | 3 |
+| Max | Unlimited | Unlimited | 10 |
+
+Free includes viewing work and approving commands from the phone. Phone control, schedules and morning summaries start with Solo.
+If you have several agents configured, Free and Solo start only the lead. A plan change leaves running agents at work.
+
+The standard Pro trial lasts 14 days. Accounts created before 2027 get 30 days, and some invitations qualify for 60 days.
+Paid features work offline for up to 14 days after the last check, while the plan remains valid.
+
 ## Systems
 
 - Linux needs tmux 3.3 or newer: Ubuntu 24.04+, Debian 12+, Fedora, Arch. macOS needs version 11 or newer.
-- Windows works only inside WSL2.
+- Running a team on Windows requires WSL2. The Windows app can connect to a team on another computer.
 - Duetto does not update itself while a team is running in any folder. The new version comes at the next start.
 - The first installation is checked by checksums over HTTPS. The signature of the author is checked from then on, at every update.
 
 ## Agents
 
-- Duetto adds no limits on usage and cannot raise yours: every agent spends the subscription or key of its own program.
+- Each agent uses its own program’s subscription or API key. A Duetto plan cannot raise those usage limits.
 - A goal can have at most 200 tasks, unless you change `max_tasks_per_goal`.
 - `access` is carried out by Claude Code and Codex themselves. Other agents, OpenCode among them, follow their own settings.
 - A `generic` agent has no tools for the board. It gets its tasks as text in its terminal.
@@ -23,7 +38,7 @@ What Duetto cannot do yet, or does worse than you might expect.
 
 ## Phone
 
-- The computer must be on and awake. Nothing is kept on a server, so a sleeping computer does not answer.
+- The computer must be on and awake. The team runs on that computer.
 - The phone and the computer find each other through public servers that nobody guarantees. Where the network does not let them
   connect directly, everything goes through a relay and is slower: about 50 KB a second, so a video of 50 MB takes some 17 minutes.
   The relay sees only encrypted data.
