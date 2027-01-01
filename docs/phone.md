@@ -87,11 +87,15 @@ If the new version fails to start, the computer restores the previous one. Run `
 ## Widgets on Android
 
 **More** → **Widgets** shows the cards as they look on the home screen; a tap puts one there. There is the team that matters most now,
-every team, the limits of the agents, and cards an agent made for you: write what the card should show. The look is solid, glass or clear, chosen above the cards for all of them. Hold a widget to change its size
+every team, the limits of the agents, and cards of your own. The look is solid, glass or clear, chosen above the cards for all of them. Hold a widget to change its size
 or to choose another card. A card that waits for your answer is coral as a whole.
 
 The computer sends a card only when its content changes, at most once a minute, a question at once. The time in the corner says when.
 Between two pictures nothing of the widget runs on the phone. What stands on the home screen can be read by whoever holds the phone.
+
+For a card of your own write what it should show. Claude Code or Codex on your computer writes a small program for it, outside every team and with the access
+you chose for your agents; this one run counts towards your limits. Then Duetto runs the program itself, about once a minute, only while the card is on a screen.
+It lies in `~/.config/team/widgets/`. Up to 12 such cards.
 
 ## Cards on the desktop of a computer
 

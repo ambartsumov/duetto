@@ -275,7 +275,7 @@ Connect more computers the same way and switch between them at the top.
 
 **Queue and handoff.** Above the input, edit a waiting message, cancel it or send it now. Tap **More** under an agent’s reply and choose **Hand off** for the recipient. Select what to include with the text, such as the goal, last test result or open question. Choose **Add to draft**, review the text and send it.
 
-**Model and widgets.** Change the model of an agent and how much it thinks from the chat; it counts for this session. **More → Widgets** puts cards on the home screen of Android and on the desktop of a computer. [More about the app](docs/phone.md)
+**Model and widgets.** Change the model of an agent and how much it thinks from the chat; it counts for this session. **More → Widgets** puts cards on the home screen of Android and on the desktop of a computer: a team, the limits, or a card of your own that an agent writes once and Duetto then keeps up to date. [More about the app](docs/phone.md)
 
 **More → Customize.** Choose the first screen, text size, Enter behavior, swipes, motion and home screen content. Each device saves its own settings. File uploads show progress.
 

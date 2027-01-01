@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.6 (2027-01-01)
+
+- Your own card no longer needs a team. Under **More** → **Widgets** say what it should show: Claude Code or Codex on your computer writes a small
+  program for it once, and from then on Duetto runs that program itself, so the card costs nothing of your limits.
+  If it does not work out, the card says why, and you can remove it.
+- Cards are checked before you see them: the figure instead of a word such as "Normal", nothing twice, no emoji.
+- A card can draw up to four rows as rings that show what is left. A ring that is nearly empty turns coral.
+- The program of a card runs only while the card stands on a screen or the list is open. It has ten seconds and 16 KB for its answer.
+
 ## 0.9.5 (2027-01-01)
 
 - In Departments, assign work to one team, several or all of them and get the results in chat.
