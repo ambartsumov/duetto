@@ -16,7 +16,7 @@ files never go to the author. If you create an account, the server of Duetto kee
 | When | Where to | What it sees |
 | --- | --- | --- |
 | Always | The makers of the agents you use (Anthropic, OpenAI and others) | What the agents read and write for you, under your account and their terms. Duetto sends them nothing beside that. |
-| You connected the computer to an account | The server of Duetto at Cloudflare (`api.duettocode.com`) | The computer's name once, then twice a day a random number of this installation, to renew the permission of your plan. |
+| You connected the computer to an account | The server of Duetto at Cloudflare (`api.duettocode.com`) | When you connect: the computer's name and a checksum (SHA-256) of the system's own number of this computer; the number itself is not sent. Then about every 15 minutes while Duetto runs, and when a limit is checked, to renew the permission of your plan: the checksum, the last permission, a random number of this installation and that Duetto is in use. By the checksum the server sees that a sign-in was not copied to another computer; it is deleted with the computer in your account. |
 | Installation and updates | GitHub, PyPI, Astral | Your network address and what is downloaded. Checking for updates is turned off with `team settings updates off`. |
 | You opened the phone app | GitHub Pages, where the app is kept | The network address of the phone. |
 | You connected a phone | Public iroh relays (`*.relay.n0.iroh.link`), address servers of Google, Cloudflare and Nextcloud | Network addresses, the time and amount of traffic. The content is encrypted between the phone and the computer. |
@@ -29,7 +29,7 @@ files never go to the author. If you create an account, the server of Duetto kee
 ## The account
 
 An account is optional. If you create one, the server of Duetto at Cloudflare keeps your email, name, GitHub login and
-number, the names of connected computers, the browsers you are signed in with, and dates. You can download or delete
+number, the names and checksums of connected computers, the browsers you are signed in with, and dates. You can download or delete
 this data in the account. `team account out` disconnects a computer.
 
 ## The website

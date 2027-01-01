@@ -8,9 +8,9 @@ What Duetto cannot do yet, or does worse than you might expect.
 
 | Plan | Agents per team | Teams running at once | Computers |
 |---|---|---|---|
-| Free | 1 | 1 | 3 |
+| Free | 1 | 1 | 1 |
 | Solo | 1 | 1 | 3 |
-| Pro | Unlimited | 2 | 3 |
+| Pro | Unlimited | 2 | 5 |
 | Max | Unlimited | Unlimited | 10 |
 
 Free includes viewing work and approving commands from the phone. Phone control, schedules and morning summaries start with Solo.
@@ -35,6 +35,14 @@ Paid features work offline for up to 14 days after the last check, while the pla
 - All agents work in one folder unless `worktrees` is on. Duetto keeps two agents away from the same file, but a command that an
   agent starts can still change any file.
 - Do not sync `.team/` between computers with Dropbox, Syncthing and the like: it holds a live database.
+
+## Departments
+
+- All departments are teams of one computer. How many of them work at the same time depends on the plan, see above.
+- An order becomes a goal, so it waits while the team is stopped or busy with another goal.
+- Each department spends the limits of its own agents. An order to all of them wakes all of them.
+- Departments can pass a matter on through three of them, with at most eight orders and two questions to each other. After that they ask you.
+- The house needs WebGL 2. It is checked on Linux with an NVIDIA card; the other views do not depend on it.
 
 ## Phone
 

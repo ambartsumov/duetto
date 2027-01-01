@@ -4,7 +4,7 @@
 
 **English** · [Русский](README.ru.md) · [Download](https://duettocode.com/download.html) · [Pricing](https://duettocode.com/pricing.html)
 
-**Give Claude Code and Codex one task.** Start in your terminal, follow progress on your laptop and answer questions from your phone. The project stays on your computer.
+**Give your coding agents one goal.** Start in the terminal, follow progress on your laptop and answer questions from your phone. The project stays on your computer.
 
 **What happens when a CSV contains February 30?** In the sample project, the importer silently changes it to March 2. [Open the interactive demo](https://ambartsumov.github.io/duetto/?demo&practice) and switch between Claude and Codex to follow the fix. No installation required. [Reproduce the bug in Node.js and test your reviewer](docs/february-30.md).
 
@@ -17,6 +17,10 @@ Open a terminal on macOS, Linux or Ubuntu under WSL2 on Windows. Run:
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh
 ```
+
+Choose **OpenCode** to start with a free model without an account. You can use Duetto without a Claude or ChatGPT subscription. To connect another agent, see the [ACP guide](docs/acp.md).
+
+Some providers may use code sent to free models to improve them. For private code, [check the provider’s terms](https://opencode.ai/docs/console/models/) or use a local model.
 
 Open a new terminal in your project folder and run `team`. Switch to the team panel in the last tab (**Alt+2** with one agent, **Alt+3** with two), and give the team a goal you can verify.
 
@@ -34,15 +38,21 @@ The board shows who owns the fix and who reviews it. One agent can change the ex
 | Inspect token usage | `team tokens` |
 | Link an account | `team account` |
 
+## Departments
+
+Several teams can work as departments under one chat. Give an order to one, several or all of them, and the results come back there. Departments ask each other for help, and what needs your answer stays at the top.
+
+[Try the work screen](https://ambartsumov.github.io/duetto/?demo&office=work) · [Try the house](https://ambartsumov.github.io/duetto/?demo&office=house), where every department has a room and you see who is busy · [How it works](docs/phone.md#departments)
+
 ## Plans
 
-Run `team account` to connect. The standard Pro trial lasts 14 days without a card. Check [your account](https://duettocode.com/account.html) for your dates. If you can request a refund, **Ask for a refund** appears next to the payment under **Payments**. Claude and ChatGPT subscriptions are separate.
+Run `team account` to connect. The standard Pro trial lasts 14 days without a card. Check [your account](https://duettocode.com/account.html) for your dates. If you can request a refund, **Ask for a refund** appears next to the payment under **Payments**. Paid models are billed separately.
 
 | Plan | Monthly | Features |
 | --- | ---: | --- |
-| Free | $0 | One agent, mobile viewing and approvals |
-| Solo | $4.99 | One agent, mobile control, schedules and digests |
-| Pro | $9.99 | Multiple agents, two teams and reports |
+| Free | $0 | One agent of your choice, mobile viewing and approvals, one computer |
+| Solo | $4.99 | One agent, mobile control, schedules and digests, up to 3 computers |
+| Pro | $9.99 | Multiple agents, two teams, reports, up to 5 computers |
 | Max | $19.99 | Unlimited teams, shared memory and up to 10 computers |
 
 [Annual pricing and comparison](https://duettocode.com/pricing.html) · [Limits](docs/limits.md) · [Support](https://duettocode.com/support.html)
@@ -58,14 +68,14 @@ One command for macOS and Linux. Open a terminal and paste:
 curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh
 ```
 
-To use both default agents, you need two accounts: Claude for Claude Code and ChatGPT for Codex. The installer adds
-only what is missing and leaves the rest as it is:
+One agent is enough. In an interactive terminal, choose which agents to install or use an existing program.
+Without a terminal, the installer defaults to Claude Code and Codex.
 
 1. `tmux` and `git`, with Homebrew on a Mac (it is installed too if you have none) and with your system's package
    manager on Linux. This is where it may ask for your computer's password.
-2. Claude Code and Codex, with their official installers.
+2. Your choice of OpenCode, Claude Code, Codex or both Claude Code and Codex.
 3. Duetto itself, ready-made for your computer, and [uv](https://docs.astral.sh/uv/), which brings Python.
-4. Sign-in to Claude and to Codex: the browser opens twice, confirm there and come back to the terminal.
+4. If you chose Claude Code or Codex, follow the sign-in instructions for each one you selected.
 
 At the end it checks everything. Then open a new terminal window and start the team in your project's folder:
 
@@ -74,7 +84,7 @@ cd ~/code/my-project
 team
 ```
 
-The first time in a folder, each agent asks whether you trust it, and Claude Code may ask about its colours or its permission mode. Click the agent and answer there with the arrow keys and Enter.
+The first time in a folder, an agent may ask whether you trust it, and Claude Code may ask about its colours or its permission mode. Click the agent and answer there with the arrow keys and Enter.
 
 | System | Works on |
 |---|---|
@@ -254,6 +264,7 @@ Connect more computers the same way and switch between them at the top.
 | In the app | Does |
 |---|---|
 | Team | the goal, who worked on what and when, questions to you; the line below gives a new goal, `/` the team's commands |
+| Departments | orders to several teams, their results and questions in one chat; the button with the house shows them as a picture |
 | On a schedule | goals the computer gives by itself, every day or on some days, also to a closed team |
 | Changes | what is different in the project, file by file, and the last commits |
 | An agent | the conversation; write, dictate, attach photos and files, stop it, `/` its own commands; use **Copy** or **More → Read aloud** below a reply; swipe to the next agent |
@@ -263,6 +274,8 @@ Connect more computers the same way and switch between them at the top.
 | More | usage limits, connected phones, notifications when an agent asks or a goal is done, face or fingerprint lock, speech recognition on the phone itself, also without a network: several languages in one sentence |
 
 **Queue and handoff.** Above the input, edit a waiting message, cancel it or send it now. Tap **More** under an agent’s reply and choose **Hand off** for the recipient. Select what to include with the text, such as the goal, last test result or open question. Choose **Add to draft**, review the text and send it.
+
+**Model and widgets.** Change the model of an agent and how much it thinks from the chat; it counts for this session. **More → Widgets** puts cards on the home screen of Android and on the desktop of a computer. [More about the app](docs/phone.md)
 
 **More → Customize.** Choose the first screen, text size, Enter behavior, swipes, motion and home screen content. Each device saves its own settings. File uploads show progress.
 
@@ -296,8 +309,7 @@ within ten minutes. On the computer where the team works, `team app` opens the s
 <details>
 <summary>How it works</summary>
 
-- **Together.** The agents share a task board and message each other. They propose how to split a goal, the lead (Claude
-  by default) makes tasks out of it, each with someone who does it and someone else who reviews it.
+- **Together.** The agents share a task board and message each other. They propose how to split a goal, the lead makes tasks out of it, each with someone who does it and someone else who reviews it.
 - **Coordination.** The service checks activity before waking an agent. Members of one team can lease files while working on them. Other programs can still edit those files.
 - **Review.** Check the report, changes and test results after review. Publication requires repository access and permission to push.
 

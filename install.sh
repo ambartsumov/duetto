@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs Duetto with everything it needs on macOS and Linux (WSL2 too), then signs in to both agents:
+# Installs Duetto with everything it needs on macOS and Linux (WSL2 too), then signs in to the selected agents:
 #   curl -fsSL https://raw.githubusercontent.com/ambartsumov/duetto/main/install.sh | sh
 # What is already there stays as it is. Running it again updates Duetto.
 # DUETTO_WHEEL=<file or URL> installs that build instead of the latest release.
@@ -106,11 +106,32 @@ main() {
     die "tmux 3.3 or newer is needed, this system has $1.$2 (Ubuntu has it since 24.04, Debian since 12)" \
         "нужен tmux 3.3 или новее, в этой системе $1.$2 (в Ubuntu он есть с 24.04, в Debian с 12)"
 
-  say "2/4 Claude Code and Codex" "2/4 Claude Code и Codex"
-  has claude || run_script https://claude.ai/install.sh bash
-  if ! has codex; then
+  say "2/4 Agents" "2/4 Агенты"
+  choice=3
+  if tty_ok; then
+    say "One agent is enough. OpenCode offers free models without an account." \
+        "Достаточно одного агента. В OpenCode есть бесплатные модели без регистрации."
+    say "Which agents should Duetto install?" "Каких агентов установить?"
+    say "1) Claude Code   2) Codex   3) Both   4) Other / already installed   5) OpenCode" \
+        "1) Claude Code   2) Codex   3) Оба   4) Другой / уже установлены   5) OpenCode"
+    while :; do
+      printf '1–5 [3]: '
+      read -r choice </dev/tty || die "cancelled" "отменено"
+      choice=${choice:-3}
+      case "$choice" in 1|2|3|4|5) break ;; esac
+    done
+  fi
+  if [ "$choice" = 1 ] || [ "$choice" = 3 ]; then
+    has claude || run_script https://claude.ai/install.sh bash
+  fi
+  if { [ "$choice" = 2 ] || [ "$choice" = 3 ]; } && ! has codex; then
     CODEX_NON_INTERACTIVE=1; export CODEX_NON_INTERACTIVE
     run_script https://chatgpt.com/codex/install.sh sh
+  fi
+
+  if [ "$choice" = 5 ]; then
+    PATH="$PATH:$HOME/.opencode/bin"
+    has opencode || run_script https://opencode.ai/install bash
   fi
 
   say "3/4 Duetto" "3/4 Duetto"
@@ -137,13 +158,23 @@ main() {
   uv tool install --quiet --force --python 3.13 "$wheel" || die "could not install $wheel" "не удалось установить $wheel"
   uv tool update-shell --quiet || true
 
-  say "4/4 Sign in" "4/4 Вход"
-  sign_in Claude "claude auth status" "claude auth login"
-  if [ -n "${SSH_CONNECTION:-}" ]; then codex_login="codex login --device-auth"; else codex_login="codex login"; fi
-  sign_in Codex "codex login status" "$codex_login"
+  say "4/4 Sign-in and checks" "4/4 Вход и проверка"
+  if [ "$choice" = 1 ] || [ "$choice" = 3 ]; then
+    sign_in Claude "claude auth status" "claude auth login"
+  fi
+  if [ "$choice" = 2 ] || [ "$choice" = 3 ]; then
+    if [ -n "${SSH_CONNECTION:-}" ]; then codex_login="codex login --device-auth"; else codex_login="codex login"; fi
+    sign_in Codex "codex login status" "$codex_login"
+  fi
 
   echo
-  team doctor || exit 1
+  if ! team doctor; then
+    if [ "$choice" = 4 ]; then
+      say "If no agent was found, install one, for example: team agents add gemini --install" \
+          "Если агент не найден, установите его, например: team agents add gemini --install"
+    fi
+    exit 1
+  fi
   echo
   [ -z "$todo" ] || say "Still to do, sign in:$todo" "Осталось войти:$todo"
   case ":$old_path:" in

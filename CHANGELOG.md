@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.9.5 (2027-01-01)
+
+- In Departments, assign work to one team, several or all of them and get the results in chat.
+  Questions waiting for you appear at the top of the list. Write a department charter or approve an agent’s draft.
+  The house button opens a separate full-screen view that loads only when you open it.
+- A question of an agent comes up over any screen of the app, with answers to tap and room for your own. While you write it stays one
+  line, and you can put it away for later. In Telegram the answers are buttons.
+- Android: widgets for the home screen. A team and how far it is, the limits of the agents, or a card of your own: say what it should show,
+  and an agent makes it and keeps it up to date. Solid, glass or clear: choose the look for all cards, or for one in its own menu. A question that waits for you colours the whole card. The phone draws a card only when
+  its content changes, nothing runs in between.
+- Computer: the same cards on the desktop. Click a card under **More** → **Widgets**, drag it anywhere; it stays there after a restart.
+  In Linux under Wayland the app starts anew once and then runs through XWayland while there are cards.
+- A command such as `/usage` stays in the chat, with what the program answered under it. Compacting shows while it goes on and says how much
+  of the conversation is left. A choice such as `/model` comes up as buttons.
+- The model of an agent and how much it thinks are changed from the chat: Claude, Codex and agents over ACP that offer a choice. It works
+  while Claude answers, and only for this session: your default for new ones stays.
+- The screen of an agent scrolls: with a finger, the wheel or the two buttons, also without a connection. Programs that take the whole
+  screen get the wheel and the taps. A line you send is there at once, reaches the computer once and in order, also over a break.
+- While an agent thinks, the app has something better to say than "Thinking".
+- Dictation: what you have said is written down to the end, also when you tap the check mark early or leave the screen.
+- A sign-in to your account belongs to the computer it was made on. Copied to another one it gives nothing there, and a sign-in that two
+  computers use is ended. `team account` connects a computer again and says why it was needed.
+- The larger the plan, the more computers it connects: Free one, Solo three, Pro five, Max ten. Phones are not counted.
+- The same computer connected again does not take a second place in the account.
+- When an agent hits its limit, the reviews that waited for it go to another free agent. Removing the next-to-last agent of a team no longer fails.
+
+## 0.9.4 (2026-12-31)
+
+- Connect the agent you already use. **Add an agent** in the app shows a list with search: OpenCode, Claude Code, Codex and the agents of
+  the ACP registry. Choose one, agree to its installation, done. In the terminal it is `team agents add` with the name of the agent, or
+  with the command of your own program.
+- A Claude or ChatGPT subscription is not required. The installer asks which agent to install; OpenCode has free models that need no account.
+  Some free models may use what you send to improve themselves, so check their terms before you give them private code.
+- Any agent can lead a team, also alone: a team with only OpenCode takes a goal, does it and closes it.
+- An agent over ACP that needs an account shows how to sign in and goes on afterwards. Its pane also shows what it is doing.
+- A file an agent names shortly opens from the phone also when it lies outside the team's folder: it is the one
+  the agent worked with before it wrote to you.
+- The program that checks your plan has to be the one from the same release. If it is missing or changed, Duetto says so and how to repair it.
+
 ## 0.9.3 (2026-12-31)
 
 - The light theme is white. Buttons, text sizes and corners follow one scale in the app, on the site and in Android.

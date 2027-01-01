@@ -69,8 +69,11 @@ team settings rules "Commit messages in English." --global
 
 ## Agents
 
+One agent can lead the team on its own. Run `team agents add` to choose a program. To connect an installed [ACP agent](acp.md), pass its launch command in quotes.
+
 ```sh
 team agents                            # who is in the team
+team agents add "opencode acp"
 team agents add codex reviewer         # one more, with a role
 team agents add "aider --model X" "cheap bulk edits" --name helper
 team agents role codex "tests only"

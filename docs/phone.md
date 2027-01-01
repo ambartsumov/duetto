@@ -13,8 +13,41 @@ See “On your phone” in the [reference](../README.md#reference) for details.
 - Check the message status to see whether it reached the agent. Above the input field, you can edit a queued message, cancel it or send it now.
 - To continue with another agent, tap **More → Hand off** on a message, choose what to include and review the text before sending.
 - When you send a file to the computer, you can track the upload. If a folder fails to open, check the reason on screen and try again.
+- The button with the name of the model, under the message, changes the model of the agent and how much it thinks. It is for this session only. If the program asks something first, for example about paid credits, its question comes to you.
 
 Under **More → Customize**, choose the start screen, text sizes and what appears on the home screen. You can also disable swiping and reduce motion. These preferences apply to this device only.
+
+## Departments
+
+Tap the team name at the top of the screen or open **More → Departments**.
+Choose **Add a department** and select a team on this computer.
+
+On a phone, use the **Departments**, **Orders** and **Chat** tabs. On a wide screen,
+switch between departments and orders on the left while chat stays open on the right.
+Questions from departments and agents appear under **Waiting for you** at the top of the department list.
+
+Open a department to see its agents, orders and a chat with just that department.
+Tap the pencil at the top to edit its name, colour and charter. The charter holds up to
+1,000 characters of standing instructions. Write it yourself or ask the lead agent for a draft.
+Until you approve the draft, new orders include the current charter.
+
+### Assigning work
+
+In the shared chat, select one or more departments or tap **All**. Choose what to send.
+Below the text field, you can see who will wake up.
+
+- **Order** gives each selected team a new goal. Each department sends its result back to the chat.
+- **Message** goes straight to the lead agent of a running team. Use it to ask a question.
+- **Note** wakes nobody. The team reads it with its next goal.
+
+Open **Orders** to see who has started. If a team is stopped, its order waits until the team starts.
+Tap the cross to cancel an order while it is still in the queue.
+
+### House
+
+Tap the house button at the top to open a separate full-screen view. Tap a room to zoom in,
+then tap an agent’s screen to open the conversation. The house loads only when you open it.
+With reduced motion enabled, the picture stays still.
 
 ## Who can do what
 
@@ -26,7 +59,7 @@ To let somebody else in, open **More → Connected devices → Add a device** an
 | Access | Allows |
 |---|---|
 | Full access | teams, the terminal, files and settings |
-| Teams only | writing to the agents, setting goals, using their terminals, sending files, viewing project files of running teams |
+| Teams only | writing to the agents, setting goals, sending files, viewing project files of running teams |
 | Only look | the chat and the changes, without sending |
 
 **Teams only** is for people you trust: agents run commands on your computer for whoever writes to them, and what they may touch
@@ -50,6 +83,21 @@ of the phone.
 With full access, open **More → Versions and updates** to check both the app and the computer.
 Teams keep working during the download, pause briefly for installation and resume the same conversations.
 If the new version fails to start, the computer restores the previous one. Run `team news` to read the release notes again.
+
+## Widgets on Android
+
+**More** → **Widgets** shows the cards as they look on the home screen; a tap puts one there. There is the team that matters most now,
+every team, the limits of the agents, and cards an agent made for you: write what the card should show. The look is solid, glass or clear, chosen above the cards for all of them. Hold a widget to change its size
+or to choose another card. A card that waits for your answer is coral as a whole.
+
+The computer sends a card only when its content changes, at most once a minute, a question at once. The time in the corner says when.
+Between two pictures nothing of the widget runs on the phone. What stands on the home screen can be read by whoever holds the phone.
+
+## Cards on the desktop of a computer
+
+In the app for the computer **More** → **Widgets** puts the same cards on the desktop, under the other windows. Drag a card to where it should stand;
+a click opens its team, and the cross that appears under the pointer takes it off. The app draws a card only when its content has changed, so it has to be running: the tray is enough.
+Wayland lets no program choose the place of its window. With the first card the app starts anew once and runs through XWayland until the last card is gone.
 
 ## Android permissions
 

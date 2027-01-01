@@ -69,8 +69,11 @@ team settings rules "Сообщения коммитов на английско
 
 ## Агенты
 
+Один агент может вести команду самостоятельно. Для выбора программы запустите `team agents add`. Чтобы подключить установленного [агента ACP](acp.ru.md), передайте команду запуска в кавычках.
+
 ```sh
 team agents                            # кто в команде
+team agents add "opencode acp"
 team agents add codex reviewer         # ещё один, с ролью
 team agents add "aider --model X" "простые массовые правки" --name helper
 team agents role codex "только тесты"
