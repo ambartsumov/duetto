@@ -29,7 +29,7 @@ one too. `--global` with a value also drops this folder's own, so that the new o
 | `lang` | `system`, `en`, `ru` | `system` | language of Duetto and of the agents' answers |
 | `plan_approval` | `auto`, `user` | `auto` | `user`: a plan waits for your yes |
 | `auto_balance` | `on`, `off` | `on` | waiting tasks go to an agent that is free |
-| `compact_at` | tokens from `50000`, `0` for never | `120000` | Claude Code and Codex: between two tasks of a goal, a conversation longer than this starts afresh from a short note |
+| `compact_at` | tokens from `50000` | `0` | Claude Code and Codex compress context in the same conversation. Applies on next launch. 0 keeps each agent’s settings. |
 | `limited_handoff_s` | seconds | `120` | when an agent hits its limit, its tasks go to others after this time |
 | `worktrees` | `on`, `off` | `off` | every agent works in its own copy of the project (git worktree), from the next start |
 | `restart_max` | number | `5` | how many times in a row a crashed agent is started again |

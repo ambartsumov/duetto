@@ -19,29 +19,24 @@ Under **More → Customize**, choose the start screen, text sizes and what appea
 
 ## Departments
 
-Tap the team name at the top of the screen or open **More → Departments**.
-Choose **Add a department** and select a team on this computer.
+Tap the **Departments** button at the top of the team screen. Tap the plus to add a department
+and select a team on this computer.
 
-On a phone, use the **Departments**, **Orders** and **Chat** tabs. On a wide screen,
-switch between departments and orders on the left while chat stays open on the right.
-Questions from departments and agents appear under **Waiting for you** at the top of the department list.
+Each department is a chat. The list shows its last words, what it is doing and how many messages
+you have not read. Departments that need your answer come first. On a wide screen, the list
+stays on the left and the conversation on the right.
 
-Open a department to see its agents, orders and a chat with just that department.
-Tap the pencil at the top to edit its name, colour and charter. The charter holds up to
-1,000 characters of standing instructions. Write it yourself or ask the lead agent for a draft.
-Until you approve the draft, new orders include the current charter.
+Open a department and write. A working team reads the message right away, and a free team
+takes it as its next goal. If the team is stopped, the message waits until it starts.
+You can cancel a message nobody has read yet. Replies, questions and results appear in the same
+conversation. The line at the top shows the current work and opens the team.
 
-### Assigning work
+To write to several departments at once, tap the pencil above the list. The message appears in
+the conversation with each of them.
 
-In the shared chat, select one or more departments or tap **All**. Choose what to send.
-Below the text field, you can see who will wake up.
-
-- **Order** gives each selected team a new goal. Each department sends its result back to the chat.
-- **Message** goes straight to the lead agent of a running team. Use it to ask a question.
-- **Note** wakes nobody. The team reads it with its next goal.
-
-Open **Orders** to see who has started. If a team is stopped, its order waits until the team starts.
-Tap the cross to cancel an order while it is still in the queue.
+The button with three dots opens the name, colour and charter of a department. The charter holds
+up to 1,000 characters of standing instructions. Write it yourself or ask the lead agent for a draft.
+Until you approve the draft, new goals include the current charter.
 
 ### House
 

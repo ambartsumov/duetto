@@ -34,13 +34,15 @@ The board shows who owns the fix and who reviews it. One agent can change the ex
 | --- | --- |
 | Pair a phone | Run `team phone` and scan the QR code |
 | Connect a laptop | [Download the desktop app](https://duettocode.com/download.html#computer) and add a device from your phone |
+| Connect the agents and open the first project | `team setup` |
+| Learn the basics step by step | `team tutorial` |
 | Check your setup | `team doctor` |
 | Inspect token usage | `team tokens` |
 | Link an account | `team account` |
 
 ## Departments
 
-Several teams can work as departments under one chat. Give an order to one, several or all of them, and the results come back there. Departments ask each other for help, and what needs your answer stays at the top.
+Several teams can work as departments. Each is a chat: you write, and the replies and results come back there. You can also write to several at once. Departments ask each other for help, and those that need your answer stay at the top.
 
 [Try the work screen](https://ambartsumov.github.io/duetto/?demo&office=work) · [Try the house](https://ambartsumov.github.io/duetto/?demo&office=house), where every department has a room and you see who is busy · [How it works](docs/phone.md#departments)
 
@@ -165,7 +167,7 @@ Type a goal in the panel and press Enter. Then watch, or talk to them:
 | `any text` | new goal; while one is running, a message to the whole team |
 | `/goal …` | queue a new goal while one is running |
 | `@claude …` / `@codex …` | message one agent; `@claude @codex …` messages several |
-| `@both …` | ask every agent the same question; answers are shown side by side |
+| `@both …` | ask every agent the same question; each answers on its own |
 | `Ctrl+P` | pause or resume: agents are not woken while paused |
 | `Ctrl+A` | approve the plan, when `plan_approval = "user"` |
 | `Ctrl+X` twice | cancel the current goal |
@@ -264,7 +266,7 @@ Connect more computers the same way and switch between them at the top.
 | In the app | Does |
 |---|---|
 | Team | the goal, who worked on what and when, questions to you; the line below gives a new goal, `/` the team's commands |
-| Departments | orders to several teams, their results and questions in one chat; the button with the house shows them as a picture |
+| Departments | a chat with each team, with its replies, questions and results; the button with the house shows them as a picture |
 | On a schedule | goals the computer gives by itself, every day or on some days, also to a closed team |
 | Changes | what is different in the project, file by file, and the last commits |
 | An agent | the conversation; write, dictate, attach photos and files, stop it, `/` its own commands; use **Copy** or **More → Read aloud** below a reply; swipe to the next agent |
@@ -315,14 +317,13 @@ within ten minutes. On the computer where the team works, `team app` opens the s
 
 - **Memory.** Results, decisions and failed attempts stay with the project. The agents look there before they settle a
   question again; so can you, with `team memory`.
-- **Your limits.** Long conversations cost most. Between two tasks an agent whose conversation has become long writes down your
-  rules, its decisions and what comes next, and goes on in a new conversation with that note (`compact_at` in the
-  configuration, 0 turns it off). `team tokens` shows where your limit goes.
+- **Your limits.** `team tokens` shows where your limit goes. Claude Code and Codex compress context within the same conversation.
+  Set `compact_at` to choose a token threshold for the next launch. The default, 0, keeps each agent’s own settings.
   When an agent hits its usage limit, its open tasks move to a teammate and come back later.
 - **Crashes.** A crashed agent starts again in the same window and continues its conversation. One you closed yourself
   stays closed until you run `team`.
 
-Duetto sends no telemetry. The project board lives in `.team`. Personal settings and device keys are stored separately. Updates, account access, speech downloads and connected services use the network. [Privacy](PRIVACY.md).
+Duetto sends no telemetry unless you turn on sending the steps of the introduction. The project board lives in `.team`. Personal settings and device keys are stored separately. Updates, account access, speech downloads and connected services use the network. [Privacy](PRIVACY.md).
 
 </details>
 
@@ -383,7 +384,7 @@ A `generic` agent gets its role as text and is woken the same way, but has no to
 
 **Telegram (optional).** In the app on your phone: More → Telegram. You make a bot at BotFather, paste its token and tap Start;
 from then on the bot answers only you, for all teams of the computer. Text becomes a goal, a reply to an agent's message goes to
-that agent, choices of an agent come as buttons, photos and files land on the computer. `/teams`, `/status`, `/stop`, `/pause` and
+that agent, choices of an agent come as buttons, photos and files land on the computer. There are buttons under the chat, and `/teams`, `/status`, `/stop`, `/pause` and
 `/go` work. Commands that wait for your finger are only announced there. Whoever controls your Telegram account can give the agents
 orders, so turn on Telegram's two-step verification. Without the phone app, `team telegram` sets up a bot for one chat.
 

@@ -15,6 +15,7 @@ What Duetto cannot do yet, or does worse than you might expect.
 
 Free includes viewing work and approving commands from the phone. Phone control, schedules and morning summaries start with Solo.
 If you have several agents configured, Free and Solo start only the lead. A plan change leaves running agents at work.
+If your plan becomes smaller while more teams are open, the extra ones wait: nothing is closed and everything can be read. Those open longest go on. To go on in another one, resume it.
 
 The standard Pro trial lasts 14 days. Accounts created before 2027 get 30 days, and some invitations qualify for 60 days.
 Paid features work offline for up to 14 days after the last check, while the plan remains valid.

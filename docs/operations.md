@@ -13,6 +13,8 @@ The first team uses `.team/`. Additional teams use `.team/teams/2/`, `.team/team
 
 In a Git project, stop work on the files first. Run `team undo` to list recent recovery points. Preview the changes with `team undo 3` (replace 3 with the task number). Check for later edits you want to keep. Only then run `team undo 3 --yes`. Duetto saves the current state before restoring files to their state before the task. This can reverse later work too.
 
+A repository inside your project (a submodule or a folder with its own `.git`) is not part of the recovery point: Git keeps only the number of its commit. `team undo` names such folders. Recover them with their own Git.
+
 ## Recover a session or board
 
 If a pane dies, allow the supervisor time to retry. Check `team diag --json` and `team log` before restarting. Inspect running jobs before repeating any command. For a healthy board, resume the session without replacing data.

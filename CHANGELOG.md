@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.9.8 (2027-01-02)
+
+- You can answer an agent's question by voice and attach files. An answer you have begun is kept.
+- If your plan becomes smaller while more teams are open, the extra ones wait and are not closed. To go on in another team, resume it.
+- `@both` also works from the phone and from Telegram. Each agent's answer shows at once, without waiting for the others.
+- The QR code of `team phone` can be read in a dark terminal too.
+- Android: the pairing link opens the installed app, and the key that works once is not spent in the browser.
+- A Telegram bot that is not connected yet explains how to connect it. Once connected, it has buttons under the chat: what is going on,
+  another team, stop an agent, pause and go on.
+- If another program closes the Duetto screen, the terminal stays usable, and Duetto says that the agents go on and how to come back.
+- Getting to know Duetto. At the first start the app shows on a demo project how to give a goal, answer an agent and keep the work going
+  when a limit runs out. You can close it, go on from the same place, and see it again in More → Getting started.
+- In the terminal `team setup` checks the computer, connects the agents and opens the first project, and `team tutorial` explains the basics
+  step by step.
+- The phone no longer loses the computer after a broken direct connection. Before, it could be told “Access closed” although nobody had
+  removed it.
+- Duetto does not start on a `.team` board that came with somebody else's git repository: its goals would reach your agents in your name.
+- Device rights are stricter: a phone that may only view cannot change anything or open files outside the project.
+- A sign-in code from our email now has 8 digits. Load the sign-in page again if it asks for 6.
+- The free trial is given once for a person and once for a computer.
+- The phone keeps what you were doing. After a break you read on from the same place, an answer the computer refused is back in its field,
+  an attached file waits for its message, and a file you take away stops being sent.
+- A pairing link from somebody else no longer switches the app to their computer: it asks first.
+- The desktop app saves files to Downloads, opens links from agents in your browser, pastes what another program copied on Linux, and can
+  be quit under More.
+- The website asks before it tells Meta about a visit. Without your yes nothing is loaded from Meta and nothing is sent to it.
+- Confirming with your finger is stricter: `rm -r -f`, `git push -f` and other common forms are asked about too, the phone shows the whole `sudo`
+  command with its options and variables, and if the check itself fails, the command does not run.
+- A message from the phone arrives in the order you wrote it, is not lost when the agent has crashed, and is not glued to unfinished text
+  in the agent's terminal. What you say to an agent no longer waits up to 20 seconds behind the messages of others.
+- In Telegram each agent you asked answers, and after a refusal no old answer comes as a new one.
+- The Telegram bot hears you while it downloads a file and does not lose what you sent before Duetto started. What you write during a goal
+  goes to all agents as more about it, and `/goal` with a text sets the next one. Several photos with one caption arrive as one goal. If the
+  bot's token is revoked or another program reads the bot, the app says so.
+- A check that prints without end and a forgotten file of hundreds of megabytes no longer fill the memory.
+
+## 0.9.7 (2027-01-01)
+
+- Each department is now a chat. Open it and write: a team at work reads your message at once, a free team takes it as its next goal.
+  Replies, questions with answers to tap and results come back to the same conversation. The list shows the last words and what you
+  have not read, and departments that need your answer come first. The pencil writes to several at once.
+- The **Departments** button stands at the top of the team screen.
+- Duetto no longer types `/clear` into agents. Their conversations are compressed by the agents themselves. If you want that to happen
+  earlier, set `compact_at`; it applies from the next start of the agent.
+
 ## 0.9.6 (2027-01-01)
 
 - Your own card no longer needs a team. Under **More** → **Widgets** say what it should show: Claude Code or Codex on your computer writes a small
